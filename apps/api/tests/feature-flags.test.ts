@@ -1,7 +1,7 @@
 import {
   createFixedFeatureFlagProvider,
   type FeatureFlagProvider,
-} from "@myapp/feature-flags";
+} from "@pencipta/feature-flags";
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
 import type { AppEnv } from "../src/app";

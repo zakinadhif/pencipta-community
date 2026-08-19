@@ -1,4 +1,4 @@
-import type { AIProvider } from "@myapp/ai";
+import type { AIProvider } from "@pencipta/ai";
 import { type LanguageModel, simulateReadableStream } from "ai";
 import { MockLanguageModelV3 } from "ai/test";
 import { Hono } from "hono";

@@ -62,7 +62,7 @@ jobs:
       # (migrations_dir in wrangler.toml) and tracks state in D1's own ledger.
       - name: Run database migrations (D1)
         if: steps.guard.outputs.enabled == 'true'
-        run: pnpm exec wrangler d1 migrations apply buildersnetwork --remote
+        run: pnpm exec wrangler d1 migrations apply pencipta-community --remote
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

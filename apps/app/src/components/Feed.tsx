@@ -1,4 +1,4 @@
-import type { FeedItem } from "@myapp/api-client-react";
+import type { FeedItem } from "@pencipta/api-client-react";
 import { MessageCircle } from "lucide-react";
 import { useLocation } from "wouter";
 import { Avatar, KaryaCard, KaryaCover } from "@/components/ui-atoms";

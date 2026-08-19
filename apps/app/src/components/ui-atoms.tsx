@@ -1,11 +1,11 @@
-import { type KaryaStage, useListInterests } from "@myapp/api-client-react";
-import { Input, Textarea, Toggle } from "@myapp/ui";
+import { type KaryaStage, useListInterests } from "@pencipta/api-client-react";
+import { Input, Textarea, Toggle } from "@pencipta/ui";
 import type * as React from "react";
 import { useState } from "react";
 import { KARYA_STAGE_ORDER, STAGE_LABELS } from "@/components/ui-metadata";
 
 /**
- * The avatar, the cover tile and the tag are @myapp/ui's now — one
+ * The avatar, the cover tile and the tag are @pencipta/ui's now — one
  * implementation, rendered by this app and the mockup gallery alike. The app used
  * to declare its own of each, which is how they drifted into different designs.
  * Re-exported here so call sites keep importing atoms from one place.
@@ -19,7 +19,7 @@ export {
   Tag,
   Textarea,
   Toggle,
-} from "@myapp/ui";
+} from "@pencipta/ui";
 
 export function Dots() {
   return (

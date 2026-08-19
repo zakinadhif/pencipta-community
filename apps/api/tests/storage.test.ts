@@ -1,9 +1,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Config } from "@myapp/config";
-import { createStorageFromEnv, type StorageProvider } from "@myapp/storage";
-import { createR2Storage } from "@myapp/storage/r2";
+import type { Config } from "@pencipta/config";
+import { createStorageFromEnv, type StorageProvider } from "@pencipta/storage";
+import { createR2Storage } from "@pencipta/storage/r2";
 import { afterEach, describe, expect, it } from "vitest";
 
 const temporaryRoots: string[] = [];
@@ -24,7 +24,7 @@ function config(overrides: Partial<Config> = {}): Config {
 }
 
 async function temporaryRoot() {
-  const root = await mkdtemp(join(tmpdir(), "buildersnetwork-storage-"));
+  const root = await mkdtemp(join(tmpdir(), "pencipta-community-storage-"));
   temporaryRoots.push(root);
   return root;
 }

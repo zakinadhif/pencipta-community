@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Api
   version: 0.1.0
-  description: Al-Fath Berkarya API
+  description: Pencipta Community API
 servers:
   - url: /api
     description: Same-origin (production / single-container)
@@ -64,7 +64,7 @@ paths:
       summary: Stream a chat completion
       description: >
         Returns a `text/plain` chunked response. Consume with the `useStream`
-        hook from `@myapp/ai/react` — not the generated client function.
+        hook from `@pencipta/ai/react` — not the generated client function.
       requestBody:
         required: true
         content:

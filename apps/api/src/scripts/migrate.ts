@@ -1,6 +1,6 @@
 import path from "node:path";
-import { loadConfig } from "@myapp/config";
-import { runMigrations } from "@myapp/db";
+import { loadConfig } from "@pencipta/config";
+import { runMigrations } from "@pencipta/db";
 
 /**
  * One-shot migration runner for the libSQL/SQLite target (a local file, or a

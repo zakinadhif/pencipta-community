@@ -1,5 +1,5 @@
-import type { Member } from "@myapp/api-client-react";
-import { aiComplete } from "@myapp/api-client-react";
+import type { Member } from "@pencipta/api-client-react";
+import { aiComplete } from "@pencipta/api-client-react";
 
 export type { Member };
 

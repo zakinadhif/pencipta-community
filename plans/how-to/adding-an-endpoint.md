@@ -4,8 +4,8 @@
 
 | Kind | Contract | Client |
 |---|---|---|
-| **JSON / CRUD** — the default | `libs/api-spec/openapi.yaml` → codegen | generated hooks from `@myapp/api-client-react` |
-| **AI streaming** — `POST /api/ai/stream` | hand-written; chunked `text/plain` | `useStream` from `@myapp/ai/react` |
+| **JSON / CRUD** — the default | `libs/api-spec/openapi.yaml` → codegen | generated hooks from `@pencipta/api-client-react` |
+| **AI streaming** — `POST /api/ai/stream` | hand-written; chunked `text/plain` | `useStream` from `@pencipta/ai/react` |
 | **Binary upload / serve** — karya cover + screenshots | hand-written; `multipart/form-data` or raw bytes | `apps/app/src/lib/upload.ts` |
 
 If you're adding a normal JSON route, use the OpenAPI-first workflow below. The other two are deliberate exceptions, and the reason is the same in both cases: **the orval-generated client only speaks JSON.** It cannot consume a chunked body incrementally, and it cannot carry a file. Don't try to force either through the spec.
@@ -36,7 +36,7 @@ Two outputs, both generated — never hand-edit them:
 Parse the request with the generated Zod validator, so the route can't drift from the spec it was generated against:
 
 ```ts
-import { ProfileInput } from "@myapp/api-zod";
+import { ProfileInput } from "@pencipta/api-zod";
 
 app.post("/profile", async (c) => {
   const parsed = ProfileInput.safeParse(await c.req.json());
@@ -53,11 +53,11 @@ Use the generated imperative function or the generated hook:
 
 ```ts
 // Imperative (in async handlers)
-import { saveProfile } from "@myapp/api-client-react";
+import { saveProfile } from "@pencipta/api-client-react";
 await saveProfile(profileData);
 
 // Hook (in React components)
-import { useSaveProfile } from "@myapp/api-client-react";
+import { useSaveProfile } from "@pencipta/api-client-react";
 const { mutateAsync } = useSaveProfile();
 ```
 
@@ -67,10 +67,10 @@ const { mutateAsync } = useSaveProfile();
 
 The AI stream endpoint returns a **plain-text chunked body**, not JSON. It is consumed by reading `Response.body` directly, which the generated client cannot do — orval would wait for the whole body and hand you the text at the end, which is exactly the live typing effect you were trying to get.
 
-So the frontend uses `useStream` from `@myapp/ai/react` (`libs/ai/src/react.ts`):
+So the frontend uses `useStream` from `@pencipta/ai/react` (`libs/ai/src/react.ts`):
 
 ```ts
-import { useStream } from "@myapp/ai/react";
+import { useStream } from "@pencipta/ai/react";
 
 function OnboardingChat() {
   const { streamingText, stream } = useStream();

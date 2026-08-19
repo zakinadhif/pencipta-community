@@ -1,5 +1,5 @@
-import { createKarya } from "@myapp/api-client-react";
-import { Button, Eyebrow, Input, KaryaCover, Textarea } from "@myapp/ui";
+import { createKarya } from "@pencipta/api-client-react";
+import { Button, Eyebrow, Input, KaryaCover, Textarea } from "@pencipta/ui";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { InterestsEditor, StageMultiSelect } from "@/components/ui-atoms";

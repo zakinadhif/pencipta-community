@@ -1,9 +1,9 @@
-import { createWorkersAI, type WorkersAIBinding } from "@myapp/ai";
-import { createAuth } from "@myapp/auth";
-import type { Db } from "@myapp/db";
-import * as schema from "@myapp/db/schema";
-import { DEFAULT_EMAIL_FROM, type WorkersEmailBinding } from "@myapp/email";
-import { createR2Storage } from "@myapp/storage/r2";
+import { createWorkersAI, type WorkersAIBinding } from "@pencipta/ai";
+import { createAuth } from "@pencipta/auth";
+import type { Db } from "@pencipta/db";
+import * as schema from "@pencipta/db/schema";
+import { DEFAULT_EMAIL_FROM, type WorkersEmailBinding } from "@pencipta/email";
+import { createR2Storage } from "@pencipta/storage/r2";
 import { drizzle } from "drizzle-orm/d1";
 import { createWorkersAI as createWorkersAIProvider } from "workers-ai-provider";
 

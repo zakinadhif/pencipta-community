@@ -16,7 +16,7 @@ Add the PRD fields **without** removing the old ones yet. The live app keeps wor
 
 - [x] **S0a.1 — Schema decision (DECISION-A).** Resolved: target the strict PRD model; execute via expand-then-contract.
 - [x] **S0a.2 — Additive migration.** Add `handle` (text, unique), `bio` (text), `interests` (jsonb `string[]` default `[]`). Backfill `handle` for existing rows *before* the unique constraint; seed `bio` from the old fields so rows aren't blank. **Relax `building/wants/vibe` to nullable/defaulted** so new inserts can omit them — but do **not** drop yet. `pnpm db:generate`.
-- [x] **S0a.3 — Schema + types.** Update `profiles` def in `app.ts` (new cols added, old cols now nullable); confirm Drizzle types flow through `@myapp/db`.
+- [x] **S0a.3 — Schema + types.** Update `profiles` def in `app.ts` (new cols added, old cols now nullable); confirm Drizzle types flow through `@pencipta/db`.
 - [x] **S0a.4 — Endpoints.** Extend `GET /me` + `POST /profile` (`apps/api/src/routes/profile.ts`) and members serializers (`apps/api/src/routes/members.ts`) to read/write `handle, bio, interests` (old fields still accepted).
 - [x] **S0a.5 — Codegen + frontend type.** `pnpm codegen`; add the new fields to the frontend `Member` type in `apps/app/src/lib/members.ts`.
 - [x] **S0a.6 — Handle policy (assumption unless told otherwise).** Auto-generate `handle` from the email local-part, user-editable on Review, uniqueness enforced server-side. *Flag if you want a different rule.*

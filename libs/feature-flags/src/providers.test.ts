@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import type { Db } from "@myapp/db";
-import { createDatabaseFeatureFlagProvider } from "@myapp/feature-flags/database";
+import type { Db } from "@pencipta/db";
+import { createDatabaseFeatureFlagProvider } from "@pencipta/feature-flags/database";
 import { describe, expect, it } from "vitest";
 import {
   createEnvFeatureFlagProvider,

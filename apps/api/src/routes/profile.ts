@@ -1,5 +1,5 @@
-import { atomicWrite } from "@myapp/db";
-import { profiles } from "@myapp/db/schema";
+import { atomicWrite } from "@pencipta/db";
+import { profiles } from "@pencipta/db/schema";
 import { eq } from "drizzle-orm";
 import type { Context } from "hono";
 import { Hono } from "hono";

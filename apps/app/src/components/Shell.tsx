@@ -1,4 +1,4 @@
-import type { FeatureKey } from "@myapp/feature-flags";
+import type { FeatureKey } from "@pencipta/feature-flags";
 import {
   Avatar,
   cn,
@@ -7,7 +7,7 @@ import {
   RailColumn,
   ShellColumns,
   LeftNav as UiLeftNav,
-} from "@myapp/ui";
+} from "@pencipta/ui";
 import {
   ArrowLeft,
   Bell,
@@ -30,7 +30,7 @@ import { resolveBackDestination } from "@/lib/navigation";
  * route renders *inside* this shell; auth routes stay outside it (see
  * App.tsx).
  *
- * The rail and the column frame come from @myapp/ui — the very same ones
+ * The rail and the column frame come from @pencipta/ui — the very same ones
  * the mockup gallery renders, so there is no longer an app copy of them to drift.
  * What stays here is the only part that is genuinely the app's: *which* surfaces
  * exist and what clicking one does.

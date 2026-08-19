@@ -1,4 +1,4 @@
-# Al-Fath Berkarya — Roadmap
+# Pencipta Community — Roadmap
 
 *The ordered milestones that **define** P0 (the ruthless MVP), plus the first named P1 fast-follows. This file is the single source of schedule: what ships when is answered by which milestone cites a capability and where that milestone sits below. Capabilities themselves are defined, schedule-free, in the [requirements catalog](reference/requirements.md); the north star is the [vision](vision.md). Like everything in `plans/`, this is non-authoritative working knowledge — trust the code when they diverge.*
 
@@ -55,7 +55,7 @@ Remaining P1 scope stays in the deferred list below until it earns a milestone d
 
 > **Sequencing (current intent) — shrink P0 ruthlessly.** Ship **Launchpad as the single hero**, get it in front of real users, and let their behavior decide what earns polish next. Matchmaking and messaging are demoted from P0 to **P1** — deliberately, so we don't fine-tune concepts before the community confirms they hold. (This is a change from the earlier "Launchpad → Matchmaking → later" order.) Posts + feed and discovery are already built, so rather than extend them we hold them as **walking skeletons** and revisit under P1 once tested. Blog/articles (FR-36) remain P1, unchanged.
 
-> **Why matchmaking is still split.** The [Cari Kolaborator mockups](../apps/mockups/src/) explored a *two-sided* surface — people seeking teams **and** karya seeking contributors — in one board. Those two sides stay separate milestones: the **people lane** ("looking for…" badge + seeker board, FR-5/27/28) comes first, and the **karya lane** ("open to contributors", FR-34 — placed in P1 by this roadmap) follows to make the surface two-sided. Both are now **P1** — the ruthless shrink moved the people lane out of P0 too — but the people lane leads. The mockups (A/B/C/E) remain the design input for the combined surface — see [karya-openings.md](milestones/karya-openings.md).
+> **Why matchmaking is still split.** Earlier design exploration covered a *two-sided* surface — people seeking teams **and** karya seeking contributors — in one board. Those two sides stay separate milestones: the **people lane** ("looking for…" badge + seeker board, FR-5/27/28) comes first, and the **karya lane** ("open to contributors", FR-34 — placed in P1 by this roadmap) follows to make the surface two-sided. Both are now **P1** — the ruthless shrink moved the people lane out of P0 too — but the people lane leads. See [karya-openings.md](milestones/karya-openings.md).
 
 ---
 
@@ -89,7 +89,7 @@ Live product questions, unanswered. They live here — one place to look — rat
 - **Interest vocabulary** — how curated vs. free-text? (FR-15)
 - **Profile draft schema** — final fields (skills granularity, "potential," portfolio links)? (FR-3/4)
 - **Access model** — invite-only, allowlist, or open community sign-up? (FR-2) *Note: the code already gates on `@student.telkomuniversity.ac.id` + OTP; confirm whether that settles this or an invite layer is still wanted.*
-- **Multi-community (later)** — if/when to productize the BuildersNetwork engine for other communities.
+- **Multi-community (later)** — if/when to productize the PenciptaCommunity engine for other communities.
 - **Hackathon/event-scoped matchmaking (FR-29)** — the open priority call above.
 
 ---

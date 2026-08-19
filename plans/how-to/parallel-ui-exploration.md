@@ -12,7 +12,7 @@ Run several agents **in parallel, each in its own git worktree** so they never c
 
 - One `Agent` call per direction, `subagent_type: "claude"`, `isolation: "worktree"`, each using the **`frontend-design` skill**.
 - Launch them in a **single message** so they run concurrently.
-- Keep each direction **self-contained in its own file**, but **import the shared chrome rather than copying it**: `@myapp/design-tokens` (`T`, `eyebrow`), `@myapp/ui` (`Avatar`, `Tag`, `KaryaCover`, `LeftNav`, `ShellColumns`), `components/Shell` (background + global stylesheet + left nav), `lib/format`, and `lib/images` (`coverFor`). That way every direction renders under identical font/palette rules without any of them re-declaring tokens. Do **not** re-emit a `<style>` block or re-implement the left nav — `Shell` owns both.
+- Keep each direction **self-contained in its own file**, but **import the shared chrome rather than copying it**: `@pencipta/design-tokens` (`T`, `eyebrow`), `@pencipta/ui` (`Avatar`, `Tag`, `KaryaCover`, `LeftNav`, `ShellColumns`), `components/Shell` (background + global stylesheet + left nav), `lib/format`, and `lib/images` (`coverFor`). That way every direction renders under identical font/palette rules without any of them re-declaring tokens. Do **not** re-emit a `<style>` block or re-implement the left nav — `Shell` owns both.
 - Put sample data in `apps/mockups/src/data/`, not inline in the render file. Reuse the canonical domain types there (e.g. `LookingFor` from `data/looking-for.ts`) instead of inventing a per-variant string union; a variant expresses its own vocabulary with a local `Record<LookingFor, string>` label map.
 - Land the results as `apps/mockups/src/screens/<Screen>.tsx` and register each in `main.tsx`'s `SCREENS` map. When several directions explore the *same* screen, give it a folder — `screens/cari/{index.tsx,VariantA.tsx,…}` — where `index.tsx` holds the variant registry + per-screen picker and each variant is its own file. (See `screens/cari/` for the Cari Kolaborator A/B/C/E explorations.)
 
@@ -20,11 +20,11 @@ Run several agents **in parallel, each in its own git worktree** so they never c
 
 Adapt the specifics, but keep the four blocks — identity, shared chrome, data shapes, deliverable:
 
-> You are designing UI for **Al-Fath Berkarya**, a builder-community web app for Telkom University students who make side projects ("karya") and want to find collaborators. The app is in **Indonesian**. Tone: warm, humble, student-made.
+> You are designing UI for **Pencipta Community**, a builder-community web app for Telkom University students who make side projects ("karya") and want to find collaborators. The app is in **Indonesian**. Tone: warm, humble, student-made.
 >
-> **Shared chrome (import it; never re-declare it):** the design system lives in code, not in this brief. Use `T` (+ `eyebrow`) from `@myapp/design-tokens` for every colour, size, and font — do not hard-code a value or invent a token. Take `Avatar`, `Tag`, `KaryaCover`, `LeftNav` and `ShellColumns` from `@myapp/ui`. Wrap the page in `components/Shell` (it owns the background, the global stylesheet, and the left nav — don't re-emit a `<style>` block or rebuild the nav), and reuse `lib/format` and `lib/images` (`coverFor`). Every direction must render under identical font and palette rules; your divergence is in *layout and idea*, not in the tokens.
+> **Shared chrome (import it; never re-declare it):** the design system lives in code, not in this brief. Use `T` (+ `eyebrow`) from `@pencipta/design-tokens` for every colour, size, and font — do not hard-code a value or invent a token. Take `Avatar`, `Tag`, `KaryaCover`, `LeftNav` and `ShellColumns` from `@pencipta/ui`. Wrap the page in `components/Shell` (it owns the background, the global stylesheet, and the left nav — don't re-emit a `<style>` block or rebuild the nav), and reuse `lib/format` and `lib/images` (`coverFor`). Every direction must render under identical font and palette rules; your divergence is in *layout and idea*, not in the tokens.
 >
-> **Data shapes (from `@myapp/api-client-react`):** `Karya`/`KaryaListItem`, `Member`, and the hooks available today. Mock any endpoint that doesn't exist yet.
+> **Data shapes (from `@pencipta/api-client-react`):** `Karya`/`KaryaListItem`, `Member`, and the hooks available today. Mock any endpoint that doesn't exist yet.
 >
 > **What to build:** <the target surface + the FRs it satisfies>. Keep it distinct from existing screens, not duplicative. Mobile-friendly. Indonesian copy.
 >

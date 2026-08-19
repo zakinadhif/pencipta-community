@@ -3,8 +3,8 @@
 # nginx processes /etc/nginx/templates/*.template with envsubst on startup.
 #
 # Build context is the repo root:
-#   docker build -f deploy/Dockerfile.web -t buildersnetwork-web .
-#   docker run -e API_URL=http://<backend-ip>:8080 buildersnetwork-web
+#   docker build -f deploy/Dockerfile.web -t pencipta-community-web .
+#   docker run -e API_URL=http://<backend-ip>:8080 pencipta-community-web
 
 # ---- deps ----
 FROM node:24-alpine AS deps

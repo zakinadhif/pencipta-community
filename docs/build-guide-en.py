@@ -1,4 +1,4 @@
-"""Builds the Al-Fath Berkarya developer getting-started guide as a .docx.
+"""Builds the Pencipta Community developer getting-started guide as a .docx.
 
 The .docx is a build artifact — edit this script, not the Word file, or your
 changes are lost on the next run. The Indonesian edition is build-guide-id.py;
@@ -151,7 +151,7 @@ def table(headers, rows, widths=None):
 # =============================================================================
 title = doc.add_paragraph()
 title.alignment = WD_ALIGN_PARAGRAPH.LEFT
-r = title.add_run("Al-Fath Berkarya")
+r = title.add_run("Pencipta Community")
 r.font.size = Pt(28)
 r.bold = True
 r.font.color.rgb = ACCENT
@@ -175,7 +175,7 @@ r.font.color.rgb = MUTED
 doc.add_paragraph()
 
 para(
-    "Al-Fath Berkarya is a community platform for builder students at Telkom University. "
+    "Pencipta Community is a community platform for builder students at Telkom University. "
     "It is a pnpm monorepo: a Hono API, a React 19 SPA, an Astro landing page, and a static "
     "mockup gallery, sharing a set of libraries (database, auth, AI, storage, config). The same "
     "codebase deploys to Cloudflare Workers and to Node/Docker — the runtime entrypoint, not an "
@@ -359,8 +359,8 @@ para(
     "libs/api-spec/openapi.yaml is the source of truth for every JSON endpoint. From it, Orval "
     "generates two packages:"
 )
-bullet("typed TanStack Query hooks the SPA imports.", bold_lead="@myapp/api-client-react — ")
-bullet("Zod validators the Hono routes parse requests with.", bold_lead="@myapp/api-zod — ")
+bullet("typed TanStack Query hooks the SPA imports.", bold_lead="@pencipta/api-client-react — ")
+bullet("Zod validators the Hono routes parse requests with.", bold_lead="@pencipta/api-zod — ")
 para(
     "Both live in generated/ folders that are gitignored, so a fresh clone simply does not have "
     "them. Boot the API without running codegen and you get:"
@@ -692,7 +692,7 @@ bullet(
 bullet(
     "the design system's single source. The mockup gallery is the north star — look at it, don't "
     "read about it.",
-    bold_lead="apps/mockups/src/lib/tokens.ts — ",
+    bold_lead="libs/design-tokens/src/theme.css — ",
 )
 bullet(
     "how the team coordinates: milestone docs hold intent, GitHub Issues hold task contracts, the "

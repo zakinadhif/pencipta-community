@@ -1,4 +1,4 @@
-import { karya, posts, profiles } from "@myapp/db/schema";
+import { karya, posts, profiles } from "@pencipta/db/schema";
 import { count, gte } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";

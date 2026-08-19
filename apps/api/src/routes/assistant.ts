@@ -1,9 +1,9 @@
 import {
   CreateAssistantConversationBody,
   SendAssistantMessageBody,
-} from "@myapp/api-zod";
-import { atomicWrite } from "@myapp/db";
-import { assistantConversations, assistantMessages } from "@myapp/db/schema";
+} from "@pencipta/api-zod";
+import { atomicWrite } from "@pencipta/db";
+import { assistantConversations, assistantMessages } from "@pencipta/db/schema";
 import {
   convertToModelMessages,
   type ModelMessage,

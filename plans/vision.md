@@ -1,12 +1,12 @@
-# Al-Fath Berkarya — Product Vision ("What I Want")
+# Pencipta Community — Product Vision ("What I Want")
 
-*The full vision, articulated comprehensively — the dream in its complete form, broader than what gets built first. For what gets built and in what order, see the [roadmap](roadmap.md); for what each capability is, the [requirements catalog](reference/requirements.md). This document is the north star they serve. (Codename: BuildersNetwork = the engine · Al-Fath Berkarya = the programme.)*
+*The full vision, articulated comprehensively — the dream in its complete form, broader than what gets built first. For what gets built and in what order, see the [roadmap](roadmap.md); for what each capability is, the [requirements catalog](reference/requirements.md). This document is the north star they serve. (Codename: PenciptaCommunity = the engine · Pencipta Community = the programme.)*
 
 ---
 
 ## The Heart
 
-Al-Fath Berkarya is a community platform built around the **karya** — the work itself — where members find their direction, build in the open, raise each other's collective knowledge, and find the people to build with. Every feature below exists to make **collaboration easy, knowledge shared, and inspiration constant** — and to do it as a *productive* space, not an attention trap.
+Pencipta Community is a community platform built around the **karya** — the work itself — where members find their direction, build in the open, raise each other's collective knowledge, and find the people to build with. Every feature below exists to make **collaboration easy, knowledge shared, and inspiration constant** — and to do it as a *productive* space, not an attention trap.
 
 ---
 
@@ -44,7 +44,7 @@ Raising the community's shared knowledge is a first-class goal, delivered in thr
 
 - **Microblogging feed** — short-form, like X or Threads, *but with no brainrot.* Only beneficial, worth-your-time content from people you actually know — progress, learnings, and thoughts that make people better.
 - **Blog** — longer-form how-tos and guides that level up the community, e.g. *"how to code comfortably with Claude."* Durable knowledge, not just a passing post.
-- **Magazine** *(aspirational)* — a periodic, curated *Al-Fath Berkarya* magazine: the editorial highlight reel of the community's best work and knowledge.
+- **Magazine** *(aspirational)* — a periodic, curated *Pencipta Community* magazine: the editorial highlight reel of the community's best work and knowledge.
 
 ---
 
@@ -58,13 +58,13 @@ The platform shouldn't just *host* projects — it should actively **help them g
 - UI/UX prototyping,
 - and other support along the way.
 
-The dream: building *on* Al-Fath Berkarya makes you a better builder. The platform is a mentor, not just a wall to pin your work on.
+The dream: building *on* Pencipta Community makes you a better builder. The platform is a mentor, not just a wall to pin your work on.
 
 ---
 
-## 6. The Al-Fath Berkarya Badge
+## 6. The Pencipta Community Badge
 
-An embeddable **badge** that member and incubated projects can place in their footers — *"Built at / Incubated by Al-Fath Berkarya."* It spreads the community's identity outward, signals belonging, and gives projects a mark of pride — the way projects wear a Product Hunt or accelerator badge.
+An embeddable **badge** that member and incubated projects can place in their footers — *"Built at / Incubated by Pencipta Community."* It spreads the community's identity outward, signals belonging, and gives projects a mark of pride — the way projects wear a Product Hunt or accelerator badge.
 
 ---
 
@@ -96,7 +96,7 @@ Whatever gets built holds to:
 A rough sense of sequence, so the vision reads as priorities rather than a firehose:
 
 - **Foundation (now):** project/karya hubs (contributors + project posts), profiles + onboarding agent, the problem bank, the microblogging feed, matchmaking, messaging.
-- **Next:** the per-project AI assistant, the blog, the Al-Fath Berkarya badge.
+- **Next:** the per-project AI assistant, the blog, the Pencipta Community badge.
 - **Horizon:** the full AI-guided build journey, the magazine, subscription tiers and premium AI features.
 
 *(The [roadmap](roadmap.md)'s ordered milestones are the engineering-grade version of this sequencing; this is the vision-grade one.)*

@@ -1,5 +1,5 @@
-import type { createDb } from "@myapp/db";
-import { comments, profiles, users } from "@myapp/db/schema";
+import type { createDb } from "@pencipta/db";
+import { comments, profiles, users } from "@pencipta/db/schema";
 import { asc, eq, inArray } from "drizzle-orm";
 
 type Db = ReturnType<typeof createDb>;

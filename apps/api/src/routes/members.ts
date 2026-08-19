@@ -1,4 +1,4 @@
-import { profiles } from "@myapp/db/schema";
+import { profiles } from "@pencipta/db/schema";
 import { eq } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";

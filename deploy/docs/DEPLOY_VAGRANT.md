@@ -43,8 +43,8 @@ Ansible rejects keys from `/mnt/z/` because Windows mounts appear world-writable
 
 ```bash
 mkdir -p ~/.ssh/vagrant-bn
-cp /mnt/z/buildersnetwork/.vagrant/machines/bn-frontend/virtualbox/private_key ~/.ssh/vagrant-bn/frontend.key
-cp /mnt/z/buildersnetwork/.vagrant/machines/bn-api/virtualbox/private_key     ~/.ssh/vagrant-bn/api.key
+cp /mnt/z/pencipta-community/.vagrant/machines/bn-frontend/virtualbox/private_key ~/.ssh/vagrant-bn/frontend.key
+cp /mnt/z/pencipta-community/.vagrant/machines/bn-api/virtualbox/private_key     ~/.ssh/vagrant-bn/api.key
 chmod 600 ~/.ssh/vagrant-bn/*.key
 ```
 
@@ -78,12 +78,12 @@ From the repo root in PowerShell:
 
 ```powershell
 # API image
-docker build -f deploy/Dockerfile.api -t ooflamp/buildersnetwork-api:latest .
-docker push ooflamp/buildersnetwork-api:latest
+docker build -f deploy/Dockerfile.api -t ooflamp/pencipta-community-api:latest .
+docker push ooflamp/pencipta-community-api:latest
 
 # Web image
-docker build -f deploy/Dockerfile.web -t ooflamp/buildersnetwork-web:latest .
-docker push ooflamp/buildersnetwork-web:latest
+docker build -f deploy/Dockerfile.web -t ooflamp/pencipta-community-web:latest .
+docker push ooflamp/pencipta-community-web:latest
 ```
 
 The web image is environment-agnostic — `API_URL` is injected at container startup via Docker env var (nginx envsubst), so the same image works for both EC2 and Vagrant.
@@ -152,7 +152,7 @@ Ansible re-templates the `.env` file and recreates the container automatically.
 To confirm the variable reached the container:
 
 ```bash
-vagrant ssh bn-api -c "docker inspect buildersnetwork-api --format '{{range .Config.Env}}{{println .}}{{end}}'"
+vagrant ssh bn-api -c "docker inspect pencipta-community-api --format '{{range .Config.Env}}{{println .}}{{end}}'"
 ```
 
 ### Rebuilding and redeploying the API
@@ -161,8 +161,8 @@ After changing API code:
 
 ```powershell
 # Rebuild and push
-docker build -f deploy/Dockerfile.api -t ooflamp/buildersnetwork-api:latest .
-docker push ooflamp/buildersnetwork-api:latest
+docker build -f deploy/Dockerfile.api -t ooflamp/pencipta-community-api:latest .
+docker push ooflamp/pencipta-community-api:latest
 ```
 
 ```bash
@@ -180,8 +180,8 @@ The API role always pulls the latest image (`force_source: true`).
 After changing frontend code:
 
 ```powershell
-docker build -f deploy/Dockerfile.web -t ooflamp/buildersnetwork-web:latest .
-docker push ooflamp/buildersnetwork-web:latest
+docker build -f deploy/Dockerfile.web -t ooflamp/pencipta-community-web:latest .
+docker push ooflamp/pencipta-community-web:latest
 ```
 
 ```bash
@@ -195,10 +195,10 @@ ansible-playbook deploy/ansible/playbooks/web.yml \
 
 ```bash
 # API logs (tail + follow)
-vagrant ssh bn-api -c "docker logs buildersnetwork-api --tail 50 -f"
+vagrant ssh bn-api -c "docker logs pencipta-community-api --tail 50 -f"
 
 # Web/nginx logs
-vagrant ssh bn-frontend -c "docker logs buildersnetwork-web --tail 50 -f"
+vagrant ssh bn-frontend -c "docker logs pencipta-community-web --tail 50 -f"
 ```
 
 ### Checking container status
@@ -213,7 +213,7 @@ A container with status `Restarting` means it's crash-looping. Check logs immedi
 ### Verifying a container's environment
 
 ```bash
-vagrant ssh bn-api -c "docker inspect buildersnetwork-api --format '{{range .Config.Env}}{{println .}}{{end}}'"
+vagrant ssh bn-api -c "docker inspect pencipta-community-api --format '{{range .Config.Env}}{{println .}}{{end}}'"
 ```
 
 Compare the output against `apps/api/.env` to ensure all required variables are present.
@@ -222,8 +222,8 @@ Compare the output against `apps/api/.env` to ensure all required variables are 
 
 ```bash
 vagrant ssh bn-api -c "docker run --rm \
-  --env-file /opt/buildersnetwork/.env \
-  ooflamp/buildersnetwork-api:latest \
+  --env-file /opt/pencipta-community/.env \
+  ooflamp/pencipta-community-api:latest \
   node dist/scripts/migrate.js"
 ```
 

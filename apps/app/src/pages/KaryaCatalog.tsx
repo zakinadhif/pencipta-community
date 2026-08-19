@@ -1,5 +1,5 @@
-import { type KaryaListItem, useListKarya } from "@myapp/api-client-react";
-import { Button, Eyebrow, Input, KaryaCard } from "@myapp/ui";
+import { type KaryaListItem, useListKarya } from "@pencipta/api-client-react";
+import { Button, Eyebrow, Input, KaryaCard } from "@pencipta/ui";
 import { useMemo } from "react";
 import { useLocation } from "wouter";
 import { STAGE_LABELS } from "@/components/ui-metadata";

@@ -22,7 +22,7 @@ import {
   buildSeedCredentialAccounts,
   SEED_PASSWORD,
   SEED_USERS,
-} from "@myapp/db";
+} from "@pencipta/db";
 import { betterAuth } from "better-auth";
 import { type MemoryDB, memoryAdapter } from "better-auth/adapters/memory";
 import { verifyPassword } from "better-auth/crypto";

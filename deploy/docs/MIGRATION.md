@@ -14,7 +14,7 @@
   - Cloud Run: a Cloud Run **Job** run before traffic shifts
   - Compose / Ansible: the `migrate` service / container
 - On **Cloudflare** the database is D1, which has its own runner:
-  `wrangler d1 migrations apply buildersnetwork --remote` (wired into
+  `wrangler d1 migrations apply pencipta-community --remote` (wired into
   `.github/workflows/release.yml`) reads the same `libs/db/migrations` dir.
 - Local dev can skip migration files and use `pnpm db:push` to sync the schema
   directly to a local `file:` SQLite database.
@@ -80,11 +80,11 @@ storage adapter; only the bindings/env and the data move.
 Move the data with SQLite's own dump/restore — no dialect translation:
 
 1. **Export from the source.**
-   - D1: `wrangler d1 export buildersnetwork --remote --output=dump.sql`
+   - D1: `wrangler d1 export pencipta-community --remote --output=dump.sql`
    - Turso: `turso db shell <db> .dump > dump.sql`
    - file: `sqlite3 local.db .dump > dump.sql`
 2. **Load into the target.**
-   - D1: `wrangler d1 execute buildersnetwork --remote --file=dump.sql`
+   - D1: `wrangler d1 execute pencipta-community --remote --file=dump.sql`
    - Turso: `turso db shell <db> < dump.sql`
    - file: `sqlite3 app.db < dump.sql`
 3. Copy bucket contents: `rclone copy r2:bucket minio:bucket`.

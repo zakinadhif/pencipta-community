@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { atomicWrite, createDb, type Db } from "@myapp/db";
-import { karya } from "@myapp/db/schema";
+import { atomicWrite, createDb, type Db } from "@pencipta/db";
+import { karya } from "@pencipta/db/schema";
 import { count, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { beforeEach, describe, expect, it } from "vitest";

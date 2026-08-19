@@ -20,18 +20,21 @@ wrangler login
 ## 2. Create the D1 database
 
 ```bash
-wrangler d1 create buildersnetwork
+wrangler d1 create pencipta-community
 ```
 
 Paste the returned `database_id` into the `[[d1_databases]]` block in
-`wrangler.toml` (replacing `REPLACE_WITH_D1_DATABASE_ID`). This is a one-time
+`wrangler.toml` (replacing `REPLACE_WITH_NEW_D1_DATABASE_ID`). This is a one-time
 step per Cloudflare account.
+
+Set `APP_URL` in the same file to
+`https://pencipta-community.<your-workers-subdomain>.workers.dev`. The account
+subdomain is the existing `workers.dev` subdomain configured in Cloudflare.
 
 ## 3. Set secrets
 
 ```bash
 wrangler secret put BETTER_AUTH_SECRET  # random 32+ char string
-wrangler secret put APP_URL             # https://yourapp.workers.dev
 # Optional:
 wrangler secret put GOOGLE_CLIENT_ID
 wrangler secret put GOOGLE_CLIENT_SECRET
@@ -53,10 +56,9 @@ is on the free tier, so that binding is dormant and Resend is the live sender.
 The Worker detects `RESEND_API_KEY` at startup and selects providers — no config
 change needed.
 
-The sender address comes from the `EMAIL_FROM` var in `wrangler.toml` (override
-per-deploy with `wrangler secret put EMAIL_FROM` if you'd rather not commit it);
-it falls back to `DEFAULT_EMAIL_FROM` when unset. Its domain must be verified
-with whichever provider is active.
+The sender address comes from the `EMAIL_FROM` var in `wrangler.toml`; set a
+verified sender when you add a domain. Until then the Resend onboarding sender
+is suitable only for testing.
 
 ## 4. Build and deploy
 
@@ -102,13 +104,13 @@ directory (`migrations_dir` in `wrangler.toml`) and tracks applied migrations in
 D1's own ledger.
 
 - **In CI (normal path):** `.github/workflows/release.yml` runs
-  `wrangler d1 migrations apply buildersnetwork --remote` on every push to
+  `wrangler d1 migrations apply pencipta-community --remote` on every push to
   `main`, then deploys. No manual step needed.
 - **Manually (initial schema / out-of-band):**
 
   ```bash
   # applies libs/db/migrations to the remote D1 database
-  pnpm exec wrangler d1 migrations apply buildersnetwork --remote
+  pnpm exec wrangler d1 migrations apply pencipta-community --remote
   # drop --remote to apply to the local D1 simulator instead
   ```
 
@@ -124,23 +126,13 @@ pnpm cf:deploy
 
 ## PR preview deploys (CI)
 
-There is **no app preview today.** The old `.github/workflows/preview.yml` —
-which uploaded a Worker version bound to *production* secrets — was deleted in
-`15cdbb2` precisely because sharing the production database with previews leaks
-real PII into public links.
-
-The ratified replacement is a per-PR ephemeral D1 database (create → migrate →
-seed → delete), giving each preview a synthetic, PII-free database. The design
-and its open constraints (D1's per-account database cap, trusted-PRs-only) live
-in [`plans/how-to/preview-environments.md`](../../plans/how-to/preview-environments.md);
-it is not yet implemented. Mockup PRs still get an isolated *static* preview via
-`preview-mockups.yml` + `preview-mockups-deploy.yml` — that path is unrelated
-and unaffected.
+Trusted pull requests receive an isolated, ephemeral D1 database and R2 bucket.
+Fork pull requests run CI only. The design and constraints live in
+[`plans/how-to/preview-environments.md`](../../plans/how-to/preview-environments.md).
 
 ## Redeploy after frontend-only changes
 
 ```bash
-pnpm build:frontend
-node -e "const fs=require('fs');fs.cpSync('apps/landing/dist','apps/api/public/landing',{recursive:true});fs.cpSync('apps/app/dist','apps/api/public/spa',{recursive:true});"
+pnpm build:cf
 wrangler deploy
 ```

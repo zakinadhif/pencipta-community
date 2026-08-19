@@ -1,5 +1,5 @@
-import { getGetMeQueryKey, saveProfile } from "@myapp/api-client-react";
-import { Avatar, Button, Eyebrow, Input, Textarea } from "@myapp/ui";
+import { getGetMeQueryKey, saveProfile } from "@pencipta/api-client-react";
+import { Avatar, Button, Eyebrow, Input, Textarea } from "@pencipta/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation } from "wouter";

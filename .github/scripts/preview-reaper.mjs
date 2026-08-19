@@ -9,8 +9,8 @@
 // The credential this runs under CANNOT be narrowed: Cloudflare's `D1:Edit` is
 // account-scoped, and an R2 token cannot be scoped to buckets that do not exist
 // yet (preview buckets are born per-PR). So `CLOUDFLARE_API_TOKEN` can already
-// `d1 delete buildersnetwork`, and the R2 S3 token can purge
-// `buildersnetwork-uploads`. The only guard is here, in the names this module
+// `d1 delete pencipta-community`, and the R2 S3 token can purge
+// `pencipta-community-uploads`. The only guard is here, in the names this module
 // will act on: every destructive op asserts an ANCHORED per-PR pattern first
 // and refuses anything else — including, explicitly, the production names. This
 // is why the assert functions are exported and tested directly.
@@ -19,16 +19,16 @@ import { spawnSync } from "node:child_process";
 
 // Production resources the guard must never let a destructive op touch. Listed
 // for belt-and-braces tests; the anchored patterns below already exclude them,
-// since none match `buildersnetwork-pr-<n>`.
-export const PROD_DATABASE_NAME = "buildersnetwork";
-export const PROD_BUCKET_NAME = "buildersnetwork-uploads";
-export const PROD_WORKER_NAMES = ["buildersnetwork", "buildersnetwork-mockups"];
+// since none match `pencipta-community-pr-<n>`.
+export const PROD_DATABASE_NAME = "pencipta-community";
+export const PROD_BUCKET_NAME = "pencipta-community-uploads";
+export const PROD_WORKER_NAMES = ["pencipta-community"];
 
-// Anchored (`^…$`), not `startsWith`, not glob. `buildersnetwork-pr-1-uploads`
-// is a valid bucket but an INVALID database/worker name; `buildersnetwork` and
-// `buildersnetwork-uploads` (production) match neither.
-const DB_NAME_RE = /^buildersnetwork-pr-[0-9]+$/;
-const BUCKET_NAME_RE = /^buildersnetwork-pr-[0-9]+-uploads$/;
+// Anchored (`^…$`), not `startsWith`, not glob. `pencipta-community-pr-1-uploads`
+// is a valid bucket but an INVALID database/worker name; `pencipta-community` and
+// `pencipta-community-uploads` (production) match neither.
+const DB_NAME_RE = /^pencipta-community-pr-[0-9]+$/;
+const BUCKET_NAME_RE = /^pencipta-community-pr-[0-9]+-uploads$/;
 
 // A database and its Worker share the exact same per-PR name.
 export function assertPreviewDatabaseName(name) {
@@ -59,7 +59,7 @@ export function previewNames(pr) {
       `PR number is not a positive integer: ${JSON.stringify(pr)}`,
     );
   }
-  const base = `buildersnetwork-pr-${n}`;
+  const base = `pencipta-community-pr-${n}`;
   return { number: n, database: base, worker: base, bucket: `${base}-uploads` };
 }
 
@@ -227,13 +227,13 @@ export function reapPreview(pr, ctx) {
 
 // --- enumeration (reaper sweep) ---------------------------------------------
 
-// Extract every `buildersnetwork-pr-<n>` database name from `d1 list --json`,
+// Extract every `pencipta-community-pr-<n>` database name from `d1 list --json`,
 // tolerating both shapes wrangler has emitted (bare array, or `{result:[…]}`).
 export function previewNumbersFromD1(json) {
   const list = Array.isArray(json) ? json : json?.result || [];
   const out = new Set();
   for (const db of list) {
-    const m = /^buildersnetwork-pr-([0-9]+)$/.exec(db?.name);
+    const m = /^pencipta-community-pr-([0-9]+)$/.exec(db?.name);
     if (m) out.add(m[1]);
   }
   return out;
@@ -246,7 +246,7 @@ export function previewNumbersFromBucketList(text) {
   for (const line of String(text || "").split("\n")) {
     const m = /^\s*name:\s*(\S+)\s*$/.exec(line);
     if (!m) continue;
-    const b = /^buildersnetwork-pr-([0-9]+)-uploads$/.exec(m[1]);
+    const b = /^pencipta-community-pr-([0-9]+)-uploads$/.exec(m[1]);
     if (b) out.add(b[1]);
   }
   return out;

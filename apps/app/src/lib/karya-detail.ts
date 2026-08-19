@@ -1,4 +1,4 @@
-import type { KaryaScreenshot } from "@myapp/api-client-react";
+import type { KaryaScreenshot } from "@pencipta/api-client-react";
 
 export type KaryaDetailState = "loading" | "error" | "not-found" | "ready";
 

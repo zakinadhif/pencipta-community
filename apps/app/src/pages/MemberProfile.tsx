@@ -4,8 +4,8 @@ import {
   useGetFeed,
   useGetMember,
   useListKarya,
-} from "@myapp/api-client-react";
-import { Avatar, Button, Eyebrow, KaryaCover, Tag } from "@myapp/ui";
+} from "@pencipta/api-client-react";
+import { Avatar, Button, Eyebrow, KaryaCover, Tag } from "@pencipta/ui";
 import { useLocation } from "wouter";
 import Shell from "@/components/Shell";
 import { STAGE_LABELS, timeAgo } from "@/components/ui-metadata";

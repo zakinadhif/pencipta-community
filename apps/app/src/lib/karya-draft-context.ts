@@ -1,4 +1,4 @@
-import type { KaryaStage } from "@myapp/api-client-react";
+import type { KaryaStage } from "@pencipta/api-client-react";
 import { createContext } from "react";
 
 export interface KaryaDraft {

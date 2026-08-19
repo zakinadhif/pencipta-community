@@ -1,5 +1,5 @@
-import type { AIProvider } from "@myapp/ai";
-import { AiCompleteBody } from "@myapp/api-zod";
+import type { AIProvider } from "@pencipta/ai";
+import { AiCompleteBody } from "@pencipta/api-zod";
 import { Hono } from "hono";
 import { streamText } from "hono/streaming";
 

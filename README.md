@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="120" alt="Al-Fath Berkarya" />
+<img src="docs/logo.svg" width="120" alt="Pencipta Community" />
 
-# Al-Fath Berkarya
+# Pencipta Community
 
 [![CI](https://img.shields.io/github/actions/workflow/status/zakinadhif/pencipta-community/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/zakinadhif/pencipta-community/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
@@ -15,7 +15,7 @@
 
 React 19 · Hono · Drizzle · SQLite (D1 / libSQL) · pluggable AI — one codebase, two deploy targets
 
-[**Live demo**](https://buildersnetwork.web.id) · [Mockup gallery](https://mockups.buildersnetwork.web.id) · [Roadmap](plans/roadmap.md) · [Vision](plans/vision.md)
+[**Roadmap**](plans/roadmap.md) · [Vision](plans/vision.md)
 
 </div>
 
@@ -61,7 +61,6 @@ flowchart TD
   subgraph clients [" "]
     APP["apps/app · React 19 SPA — served at /app/*"]
     LANDING["apps/landing · Astro — served at /"]
-    MOCKUPS["apps/mockups · React — [Desain] gallery"]
   end
 
   APP --> HONO
@@ -85,14 +84,14 @@ flowchart TD
   end
 
   HONO --> AI & AUTH & CONFIG & DB & STORAGE
-  APP & MOCKUPS --> TOKENS
+  APP --> TOKENS
   DB --> D1[("D1 — Workers")]
   DB --> LIBSQL[("libSQL — Node · file: or Turso")]
 ```
 
 The same codebase runs on both targets. The runtime entry — **not** an env var — picks the AI provider and the database client.
 
-**The app and the mockups share one design scale.** `libs/design-tokens` holds the only `@theme` block in the repo — colour, type, spacing — and both frontends consume it; neither declares tokens of its own. They used to keep separate copies, which is how the app's typography quietly drifted off the mockups' scale. Where the two disagree, the mockup wins and the app conforms.
+`libs/design-tokens` holds the app's shared `@theme` scale — colour, type, and spacing.
 
 ### Stack
 
@@ -103,7 +102,7 @@ The same codebase runs on both targets. The runtime entry — **not** an env var
 | **Database ORM** | Drizzle ORM (SQLite dialect — D1 on Workers, libSQL on Node) |
 | **Auth** | Better Auth (drizzle adapter, DB-backed sessions) |
 | **AI** | Pluggable — Gemini API (Node/Docker), Anthropic API, or Cloudflare Workers AI |
-| **Storage** | `@myapp/storage` port backed by FlyDrive (filesystem, S3/R2, GCS) |
+| **Storage** | `@pencipta/storage` port backed by FlyDrive (filesystem, S3/R2, GCS) |
 | **Frontend** | React 19 + Vite + TailwindCSS v4 |
 | **Routing** | Wouter (URL-based) |
 | **Data Fetching** | TanStack Query v5 |
@@ -116,7 +115,7 @@ The same codebase runs on both targets. The runtime entry — **not** an env var
 <br>
 
 ```
-buildersnetwork/
+pencipta-community/
 ├── apps/
 │   ├── api/               # Hono API server
 │   │   ├── src/app.ts        # Pure Hono app factory (runtime-agnostic)
@@ -125,7 +124,6 @@ buildersnetwork/
 │   │   └── src/routes/       # ai · karya · feed · members · interests · profile · otp · stats
 │   ├── app/               # React SPA (served at /app/*)
 │   ├── landing/           # Astro landing (served at /)
-│   └── mockups/           # [Desain] gallery — static, no API/DB (mockups.buildersnetwork.web.id)
 ├── libs/
 │   ├── ai/                # AI provider interface — Anthropic, Gemini, Workers AI adapters
 │   │   └── src/react.ts      # useStream hook for frontend streaming
@@ -135,7 +133,7 @@ buildersnetwork/
 │   ├── auth/              # Better Auth config
 │   ├── config/            # Zod-validated env loader
 │   ├── db/                # Drizzle schema (SQLite) + libSQL (Node) / D1 (Workers) clients
-│   ├── design-tokens/     # the ONE @theme scale — colour, type, spacing; app + mockups both consume it
+│   ├── design-tokens/     # the shared @theme scale — colour, type, spacing
 │   ├── email/             # Resend / Cloudflare email senders
 │   └── storage/           # app-owned port; FlyDrive providers + native Workers R2 adapter
 └── deploy/
@@ -183,7 +181,7 @@ Sign in with any [seed account](#seed-accounts). Image uploads work immediately 
 
 ## 🔁 Adding an endpoint
 
-**`libs/api-spec/openapi.yaml` is the source of truth for JSON endpoints.** Add the path there, run `pnpm codegen`, and you get typed TanStack Query hooks (`@myapp/api-client-react`) plus Zod validators (`@myapp/api-zod`) to parse the request with in your Hono route. The spec isn't documentation *of* the API — it *is* the API.
+**`libs/api-spec/openapi.yaml` is the source of truth for JSON endpoints.** Add the path there, run `pnpm codegen`, and you get typed TanStack Query hooks (`@pencipta/api-client-react`) plus Zod validators (`@pencipta/api-zod`) to parse the request with in your Hono route. The spec isn't documentation *of* the API — it *is* the API.
 
 Two kinds of endpoint sit outside that contract on purpose, both because the generated client only speaks JSON: **AI streaming** (`POST /api/ai/stream` returns chunked plain text — read it with `useStream`, never the generated `aiStream`) and **binary upload/serve** (the karya cover and screenshot routes, hand-written, called via `apps/app/src/lib/upload.ts`). Everything else on `/api/ai`, including `POST /api/ai/complete`, is a normal generated JSON endpoint.
 
@@ -197,7 +195,7 @@ The ones you'll actually use. `package.json` is the full list — including the 
 
 | Script | Description |
 |---|---|
-| `pnpm dev:api` · `dev:app` · `dev:landing` · `dev:mockups` | Start each app in watch mode |
+| `pnpm dev:api` · `dev:app` · `dev:landing` | Start each app in watch mode |
 | `pnpm codegen` | Regenerate React Query hooks + Zod validators from `openapi.yaml` |
 | `pnpm better-auth:generate` | Regenerate `libs/db/src/schema/auth.ts` from auth config |
 | `pnpm db:push` | Push Drizzle schema to a local SQLite file (local dev) |
@@ -223,7 +221,7 @@ The password is not a secret — seed data is for local dev and previews only, a
 
 ## 🔑 Environment variables
 
-**[`deploy/.env.example`](deploy/.env.example) is the full reference** — every variable, with the shapes each one accepts. Validated at startup by `@myapp/config`, so the app fails fast on a missing or invalid value. (`SERVE_STATIC` is the one exception: the Node entry reads it straight from `process.env`.)
+**[`deploy/.env.example`](deploy/.env.example) is the full reference** — every variable, with the shapes each one accepts. Validated at startup by `@pencipta/config`, so the app fails fast on a missing or invalid value. (`SERVE_STATIC` is the one exception: the Node entry reads it straight from `process.env`.)
 
 The ones you need to boot:
 
@@ -253,23 +251,22 @@ The ones you need to boot:
 ### Local single-container
 
 ```bash
-docker build -f deploy/Dockerfile -t buildersnetwork .
-docker run --rm -p 8080:8080 --env-file deploy/.env buildersnetwork
+docker build -f deploy/Dockerfile -t pencipta-community .
+docker run --rm -p 8080:8080 --env-file deploy/.env pencipta-community
 ```
 
 ### Cloudflare Workers
 
 ```bash
 wrangler login
-wrangler d1 create buildersnetwork                   # once — paste the database_id into wrangler.toml
-wrangler r2 bucket create buildersnetwork-uploads    # once — the UPLOADS binding
+wrangler d1 create pencipta-community                   # once — paste its ID into wrangler.toml
+wrangler r2 bucket create pencipta-community-uploads    # once — the UPLOADS binding
 wrangler secret put BETTER_AUTH_SECRET
-wrangler secret put APP_URL
 wrangler secret put RESEND_API_KEY   # the live email sender ([[send_email]] needs Workers Paid; dormant on free tier)
 pnpm cf:deploy
 ```
 
-The Worker reaches the database through the D1 binding (`env.DB`), so there is no `DATABASE_URL` secret. Migrations apply via `wrangler d1 migrations apply buildersnetwork --remote` (run by `release.yml`).
+The Worker reaches the database through the D1 binding (`env.DB`), so there is no `DATABASE_URL` secret. Migrations apply via `wrangler d1 migrations apply pencipta-community --remote` (run by `release.yml`).
 
 ### EC2 2-tier (Ansible)
 
@@ -280,7 +277,7 @@ lost when the container is replaced.
 
 ```bash
 # 1. Build and transfer the API image to the backend EC2 VM
-docker build -f deploy/Dockerfile.api -t buildersnetwork-api .
+docker build -f deploy/Dockerfile.api -t pencipta-community-api .
 
 # 2. Build the frontend with the backend VM's address
 VITE_API_URL=http://<BACKEND_IP>:8080 pnpm build:frontend
@@ -292,11 +289,9 @@ ansible-playbook -i inventory.ini playbooks/site.yml --ask-vault-pass
 
 ### PR previews
 
-Every pull request **from a branch in this repo** gets a full ephemeral environment — its own D1 database (created, migrated, seeded), R2 bucket, and Worker — at `https://buildersnetwork-pr-<n>.<subdomain>.workers.dev`. A sticky comment posts the URL and the seed credentials; sign in with any [seed account](#seed-accounts). Concurrent previews are capped, and teardown reaps every resource when the PR closes.
+Every pull request **from a branch in this repo** gets a full ephemeral environment — its own D1 database (created, migrated, seeded), R2 bucket, and Worker — at `https://pencipta-community-pr-<n>.<subdomain>.workers.dev`. A sticky comment posts the URL and the seed credentials; sign in with any [seed account](#seed-accounts). Concurrent previews are capped, and teardown reaps every resource when the PR closes.
 
-Fork PRs get CI and the mockup preview, but no app preview — applying PR-authored migrations means running PR-authored code with database credentials. The reasoning, the credential setup, and the guard that stands between an account-wide token and production live in **[plans/how-to/preview-environments.md](plans/how-to/preview-environments.md)**.
-
-PRs touching `apps/mockups/**` get a static gallery preview instead, and the public gallery ships to [mockups.buildersnetwork.web.id](https://mockups.buildersnetwork.web.id) — see **[plans/how-to/mockup-gallery.md](plans/how-to/mockup-gallery.md)**.
+Fork PRs get CI but no app preview — applying PR-authored migrations would run PR code with database credentials. The reasoning, credential setup, and production guard are in **[plans/how-to/preview-environments.md](plans/how-to/preview-environments.md)**.
 
 ---
 
@@ -308,15 +303,15 @@ One SQLite dialect (`sqlite-core`) runs on all backends: **D1** on Cloudflare Wo
 - **Auth schema**: auto-generated by `pnpm better-auth:generate` — treat as read-only output; put your own tables in `app.ts` and point FKs at the generated `users` table. The generated file is **committed**, so a fresh clone doesn't need to run it. Re-run it only when the Better Auth config changes, and follow it with `pnpm lint:fix` — the generator emits imports Biome then wants sorted
 - **Local dev**: `pnpm db:push` syncs the schema straight to a local `file:` SQLite database
 - **Production (Node)**: `pnpm db:generate` writes migration files to `libs/db/migrations/`; applied by `node dist/scripts/migrate.js` as a deploy step
-- **Production (Cloudflare)**: the same migrations apply to D1 via `wrangler d1 migrations apply buildersnetwork --remote`
+- **Production (Cloudflare)**: the same migrations apply to D1 via `wrangler d1 migrations apply pencipta-community --remote`
 
 ---
 
 ## 🎨 Design system
 
-**The mockups are the north star.** Don't read the design system here — *look* at it, in the [mockup gallery](https://mockups.buildersnetwork.web.id) (`pnpm dev:mockups`), with the shared chrome in `apps/mockups/src/components/` (`Shell`, `Avatar`, `Tag`). The scale itself — palette, type, spacing — is declared once in **`libs/design-tokens`** (`theme.css`, plus the `T` object for inline styles), and the app and the mockups both consume it; neither keeps a copy.
+The scale — palette, type, and spacing — is declared once in **`libs/design-tokens`**. The production app is its only consumer.
 
-So the app's `index.css` reaches for a **role**, never a number: `var(--text-body)`, not `13px`. Sizes off the scale are allowed only with a comment saying why (a lone glyph sized by eye), or by promoting a new step in `libs/design-tokens`. Picking a number that "looks right" at the call site is how the app drifted to 18 font sizes against the mockups' 8.
+The app's `index.css` reaches for a **role**, never a number: `var(--text-body)`, not `13px`. Sizes off the scale are allowed only with a comment saying why, or by promoting a new step in `libs/design-tokens`.
 
 Change a value in `libs/design-tokens`, nowhere else — no doc restates the scale, so no doc can go stale against it. All UI copy is Bahasa Indonesia kasual.
 

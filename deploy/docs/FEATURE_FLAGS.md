@@ -30,7 +30,7 @@ assistant defaults off.
 Enable the assistant:
 
 ```powershell
-pnpm exec wrangler d1 execute buildersnetwork --remote --command "INSERT INTO feature_flags (key, enabled) VALUES ('aiAssistant', 1) ON CONFLICT(key) DO UPDATE SET enabled = excluded.enabled, updated_at = cast(unixepoch('subsecond') * 1000 as integer)"
+pnpm exec wrangler d1 execute pencipta-community --remote --command "INSERT INTO feature_flags (key, enabled) VALUES ('aiAssistant', 1) ON CONFLICT(key) DO UPDATE SET enabled = excluded.enabled, updated_at = cast(unixepoch('subsecond') * 1000 as integer)"
 ```
 
 Disable it by running the same command with `enabled` set to `0`. Changes are

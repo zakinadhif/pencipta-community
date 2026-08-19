@@ -6,7 +6,7 @@ Ratified decisions for per-PR preview environments. Discussion: the original imp
 
 > **State of the world:** provisioning landed in the original implementation — `.github/workflows/preview.yml` creates a per-PR D1 database, R2 bucket and Worker for trusted PRs, capped at 7 concurrent previews. Teardown landed in the original implementation: `preview-teardown.yml` reaps all three resources when a PR closes, and `preview-reaper.yml` sweeps stragglers on a schedule — both through the shared, guard-tested `.github/scripts/preview-reaper.mjs`.
 >
-> The *previous* `preview.yml` (deleted in `15cdbb2`) is a different thing: it uploaded a Worker version bound to *production* secrets, including the prod `DATABASE_URL`. Mockup PRs still get an isolated static preview (`preview-mockups.yml` + `preview-mockups-deploy.yml`); that is unrelated and stays.
+> The *previous* `preview.yml` (deleted in `15cdbb2`) is a different thing: it uploaded a Worker version bound to *production* secrets, including the prod `DATABASE_URL`.
 
 ## Decisions
 
@@ -28,13 +28,11 @@ What it changes here: **D1 has no branching.** There is no copy-on-write branch 
 
 Neon's copy-on-write was never the appealing part; branching *from production* is precisely what creates the PII problem above.
 
-**Open constraint:** D1 caps the number of databases per account — **10 on the free tier**, which this account deliberately stays on until Al-Fath Berkarya is formalised. Prod takes one, leaving nine for previews. Per-PR ephemeral databases consume that quota, and it sets the hard ceiling on concurrent previews. Each preview now also consumes an R2 bucket (see below), but R2 allows a million per account, so D1 remains the binding constraint.
+**Open constraint:** D1 caps the number of databases per account — **10 on the free tier**, which this account deliberately stays on until Pencipta Community is formalised. Prod takes one, leaving nine for previews. Per-PR ephemeral databases consume that quota, and it sets the hard ceiling on concurrent previews. Each preview now also consumes an R2 bucket (see below), but R2 allows a million per account, so D1 remains the binding constraint.
 
 ### Trusted PRs only
 
 Fork PRs get the existing static mockup preview and CI. They do not get an app preview.
-
-The split-workflow pattern already in the repo — `preview-mockups.yml` (untrusted build, zero secrets) plus `preview-mockups-deploy.yml` (`workflow_run`, trusted, never executes PR code) — works because its deploy half only publishes static files.
 
 An app preview's deploy half must run `db:migrate`, **and the migrations come from the PR**. There is no way to apply PR-authored migrations against a real database without executing PR-authored code holding database credentials. The `workflow_run` split does not rescue this case; it is structurally harder than the mockup one.
 
@@ -42,11 +40,11 @@ Revisit behind a GitHub Environment approval gate (required reviewers) if commun
 
 ### Deterministic `*.workers.dev` routing
 
-`wrangler deploy --name buildersnetwork-pr-<n>` yields a URL computable *before* deploy. Zero DNS records, zero certificates.
+`wrangler deploy --name pencipta-community-pr-<n>` yields a URL computable *before* deploy. Zero DNS records, zero certificates.
 
-A wildcard `*.preview.buildersnetwork.web.id` buys nothing: cookies are host-only either way, and `APP_URL` is per-PR under both options.
+A wildcard custom domain buys nothing: cookies are host-only either way, and `APP_URL` is per-PR under both options.
 
-**Preview deploys from a separate config file, not an `[env.preview]` block.** Per the [wrangler config docs](https://developers.cloudflare.com/workers/wrangler/configuration/), bindings (`d1_databases`, `r2_buckets`, `send_email`, `vars`) are *non-inheritable*. For email and OAuth that hands us the omission-based isolation below for free; for D1 and R2 it means a preview must name its own database and bucket explicitly, and so cannot silently attach to production's. But `routes` **is** inheritable, so any preview deploying against the top-level `wrangler.toml` would inherit the production custom domain `buildersnetwork.web.id`. A config file that simply has no `routes` key sidesteps this; an env block cannot drop an inheritable key by omission.
+**Preview deploys from a separate config file, not an `[env.preview]` block.** Per the [wrangler config docs](https://developers.cloudflare.com/workers/wrangler/configuration/), bindings (`d1_databases`, `r2_buckets`, `send_email`, `vars`) are *non-inheritable*. For email and OAuth that hands us the omission-based isolation below for free; for D1 and R2 it means a preview must name its own database and bucket explicitly, and so cannot silently attach to production's.
 
 ### Side effects are absent, not trapped
 
@@ -66,7 +64,7 @@ The one exception, and the exception proves the rule.
 
 Omitting a binding isolates a side effect only when the side effect is the *point* of the binding. Email and OAuth reach outward: absent, nothing escapes, and nothing of value is lost inside the preview. Storage is different. Omitting `UPLOADS` doesn't isolate anything — it **turns the feature off**. `apps/api/src/routes/karya.ts` returns `503` when storage is absent, which means a PR that touches cover uploads cannot be reviewed in its own preview. The reviewer clicks upload and gets an error. That is a coverage hole wearing the costume of graceful degradation.
 
-So each preview gets its **own R2 bucket**, `buildersnetwork-pr-<n>-uploads`, bound as `UPLOADS`. Same invariant as the database: every preview URL is a window into its own storage. It also keeps the preview tier purely orchestration — no application code learns what a preview is.
+So each preview gets its **own R2 bucket**, `pencipta-community-pr-<n>-uploads`, bound as `UPLOADS`. Same invariant as the database: every preview URL is a window into its own storage. It also keeps the preview tier purely orchestration — no application code learns what a preview is.
 
 A single shared bucket namespaced by key prefix was considered and rejected. It would work, and it would let the teardown credential be scoped to one bucket. But it collides by default: `coverKeyFor` (`apps/api/src/lib/cover.ts`) returns `karya/${karyaId}/cover.${ext}` and the seeders plant fixed ids (`seed_k1`…`seed_k3`) into *every* preview database, so two reviewers uploading a cover for the same seeded karya write byte-identical keys — and `karya.ts` deletes the previous object when the extension differs. Avoiding that needs a prefix wrapper at the storage boundary plus a var threaded into `worker.ts`, i.e. application code that exists solely to serve previews. Per-PR buckets buy the same isolation with none of it.
 
@@ -79,11 +77,11 @@ keys are overwritten.
 Two consequences worth stating before someone implements this:
 
 - **Teardown grows a third resource, and it is the awkward one.** Deleting a D1 database is one synchronous call. Deleting an R2 bucket is two phases: [the R2 docs](https://developers.cloudflare.com/r2/buckets/delete-buckets/) state *"a bucket must be completely empty before it can be deleted."* Wrangler offers no bulk delete and no `r2 object list`, and `--force` on `r2 bucket delete` only skips the confirmation prompt. So emptying happens via a script over the S3 API (`aws s3 rm --recursive`), synchronously, at PR close. A lifecycle expiry rule set at creation is the backstop for when teardown never runs at all — not the mechanism. Shipped in the original implementation: `.github/scripts/preview-reaper.mjs` empties over the S3 API then `wrangler r2 bucket delete`s, shared by `preview-teardown.yml` and `preview-reaper.yml`.
-- **The production bucket joins the production database inside the reaper's blast radius.** An R2 token cannot be scoped to buckets that do not exist yet, so the credential that manages per-PR buckets is necessarily account-wide and can purge `buildersnetwork-uploads`, which R2 does not version.
+- **The production bucket joins the production database inside the reaper's blast radius.** An R2 token cannot be scoped to buckets that do not exist yet, so the credential that manages per-PR buckets is necessarily account-wide and can purge `pencipta-community-uploads`, which R2 does not version.
 
-  This is not a new class of exposure — it is a second instance of one CI already carries and cannot shed. Per-PR *databases* are the whole design, Cloudflare's `D1:Edit` permission is account-scoped with no way to restrict it to a set of databases, and so `CLOUDFLARE_API_TOKEN` can already run `wrangler d1 delete buildersnetwork` against production. D1 Time Travel restores a point in time *within* a database; it does not resurrect a deleted one. Teardown already deletes a resource whose name is computed from a PR number, on a token that reaches production, on every PR close.
+  This is not a new class of exposure — it is a second instance of one CI already carries and cannot shed. Per-PR *databases* are the whole design, Cloudflare's `D1:Edit` permission is account-scoped with no way to restrict it to a set of databases, and so `CLOUDFLARE_API_TOKEN` can already run `wrangler d1 delete pencipta-community` against production. D1 Time Travel restores a point in time *within* a database; it does not resurrect a deleted one. Teardown already deletes a resource whose name is computed from a PR number, on a token that reaches production, on every PR close.
 
-  Accepted, deliberately, because the alternative buys a narrower credential with application code. The mitigation is therefore uniform across both resources and lives in the script, not the credential: anchored `^buildersnetwork-pr-[0-9]+$` and `^buildersnetwork-pr-[0-9]+-uploads$` matches, names built from `github.event.pull_request.number`, and explicit tests that the production database and bucket names are refused.
+  Accepted, deliberately, because the alternative buys a narrower credential with application code. The mitigation is therefore uniform across both resources and lives in the script, not the credential: anchored `^pencipta-community-pr-[0-9]+$` and `^pencipta-community-pr-[0-9]+-uploads$` matches, names built from `github.event.pull_request.number`, and explicit tests that the production database and bucket names are refused.
 
 ### Seeding connects to D1 directly, over its HTTP API
 
@@ -106,7 +104,7 @@ Schema still arrives the production way, `wrangler d1 migrations apply`, so prev
 
 ## Operating it — what a PR actually gets
 
-Every pull request **from a branch in this repo** gets a full ephemeral environment at `https://buildersnetwork-pr-<n>.<subdomain>.workers.dev`: its own D1 database (created, migrated, seeded), its own R2 bucket (`buildersnetwork-pr-<n>-uploads`), and its own Worker. A sticky comment posts the URL and the seed credentials.
+Every pull request **from a branch in this repo** gets a full ephemeral environment at `https://pencipta-community-pr-<n>.<subdomain>.workers.dev`: its own D1 database (created, migrated, seeded), its own R2 bucket (`pencipta-community-pr-<n>-uploads`), and its own Worker. A sticky comment posts the URL and the seed credentials.
 
 **The concurrency cap is counted live, not tracked.** `preview.yml` counts the D1 databases that actually exist and stops at **7** (a knob in the workflow) — the free tier allows 10, prod takes one, and the margin keeps provisioning clear of D1's hard limit. A PR that *already has* a preview is never blocked by the cap; a PR that hits it gets a sticky comment telling it to close another preview, then push or re-run.
 
@@ -164,7 +162,7 @@ Until all four teardown inputs are set, `preview-teardown.yml` and `preview-reap
 
 `CLOUDFLARE_API_TOKEN` drives everything wrangler does, but **emptying a bucket is not one of those things**. [R2 refuses to delete a non-empty bucket](https://developers.cloudflare.com/r2/buckets/delete-buckets/) — *"a bucket must be completely empty before it can be deleted"* — and wrangler has no bulk object delete and no `r2 object list`, so there is no wrangler path to empty it. Cloudflare's own documented workaround is to script the deletes over the **S3-compatible API**, which `.github/scripts/preview-reaper.mjs` does with `aws s3 rm --recursive`. The `aws` CLI authenticates with S3-style HMAC credentials (an Access Key ID + Secret Access Key), **not** a Cloudflare bearer token — hence `R2_S3_ACCESS_KEY_ID` / `R2_S3_SECRET_ACCESS_KEY`.
 
-Note what this credential does **not** buy: it is *not* a smaller blast radius. An R2 token cannot be scoped to buckets that do not exist yet, so it is account-wide and can purge production `buildersnetwork-uploads` — exactly like `CLOUDFLARE_API_TOKEN` can already `d1 delete buildersnetwork`. The mitigation is the script's anchored name guard, not the credential (see *R2 storage is duplicated* above). The credential exists purely because the S3 protocol needs S3-shaped keys, which is why the two options below are equivalent on safety and differ only on operational hygiene.
+Note what this credential does **not** buy: it is *not* a smaller blast radius. An R2 token cannot be scoped to buckets that do not exist yet, so it is account-wide and can purge production `pencipta-community-uploads` — exactly like `CLOUDFLARE_API_TOKEN` can already `d1 delete pencipta-community`. The mitigation is the script's anchored name guard, not the credential (see *R2 storage is duplicated* above). The credential exists purely because the S3 protocol needs S3-shaped keys, which is why the two options below are equivalent on safety and differ only on operational hygiene.
 
 ### Providing the credentials — two options
 

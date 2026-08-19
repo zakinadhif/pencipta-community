@@ -19,7 +19,7 @@ import {
   createWorkersEmail,
   type EmailProvider,
   type WorkersEmailBinding,
-} from "@myapp/email";
+} from "@pencipta/email";
 
 /** The slice of the Worker `Env` that decides how mail is sent. */
 export interface EmailEnv {

@@ -1,4 +1,4 @@
-import { useGetFeed } from "@myapp/api-client-react";
+import { useGetFeed } from "@pencipta/api-client-react";
 import { useLocation } from "wouter";
 import Feed from "@/components/Feed";
 import { useFeatureFlags } from "@/lib/feature-flags-context";

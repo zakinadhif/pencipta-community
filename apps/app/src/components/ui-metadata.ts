@@ -1,7 +1,7 @@
 import {
   KaryaStage,
   type KaryaStage as KaryaStageValue,
-} from "@myapp/api-client-react";
+} from "@pencipta/api-client-react";
 
 export const KARYA_STAGE_ORDER = Object.values(KaryaStage) as KaryaStageValue[];
 export const STAGE_LABELS: Record<KaryaStageValue, string> = {

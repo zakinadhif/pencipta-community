@@ -1,7 +1,7 @@
 name: Preview
 
 # Provisions an ephemeral per-PR preview environment: a D1 database, an R2
-# bucket, and a Worker on *.workers.dev, all named `buildersnetwork-pr-<n>`.
+# bucket, and a Worker on *.workers.dev, all named `pencipta-community-pr-<n>`.
 # Teardown is a separate workflow; until it lands, previews are cleaned up
 # by hand and the bucket lifecycle rule below keeps objects from accumulating
 # forever.
@@ -12,11 +12,8 @@ name: Preview
 # every binding is per-PR, and APP_URL is set to the preview's own URL so
 # better-auth derives a matching baseURL.
 #
-# TRUSTED PRs ONLY. Fork PRs skip this entirely and keep the static mockup
-# preview (preview-mockups*.yml) plus CI. The `workflow_run` split that makes
-# those safe does not rescue this case: an app preview's deploy half must apply
-# migrations, and the migrations come from the PR, so there is no way to build
-# it without executing PR-authored code holding database credentials.
+# TRUSTED PRs ONLY. Fork PRs receive CI but no app preview: applying migrations
+# requires executing PR-authored code with database credentials.
 
 on:
   pull_request:
@@ -33,8 +30,8 @@ permissions:
   pull-requests: write
 
 env:
-  PROD_DATABASE_NAME: buildersnetwork
-  PROD_BUCKET_NAME: buildersnetwork-uploads
+  PROD_DATABASE_NAME: pencipta-community
+  PROD_BUCKET_NAME: pencipta-community-uploads
   # Max concurrent preview environments. Sits BELOW D1's free-tier cap of 10
   # (prod takes 1 → 9 available) with 2 slots of headroom, so provision never
   # meets a raw "too many databases" D1 error mid-run. A knob: raise if preview
@@ -48,8 +45,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Same secret-guard idiom as release.yml / preview-mockups-deploy.yml: the
-      # workflow no-ops until every input exists, so it can merge before the
+      # The workflow no-ops until every input exists, so it can merge before the
       # Cloudflare credentials and preview secret are configured.
       - name: Guard on preview configuration
         id: guard
@@ -99,8 +95,8 @@ jobs:
           case "$PR" in
             ''|*[!0-9]*) echo "::error::PR number is not numeric: '$PR'"; exit 1 ;;
           esac
-          worker="buildersnetwork-pr-${PR}"
-          bucket="buildersnetwork-pr-${PR}-uploads"
+          worker="pencipta-community-pr-${PR}"
+          bucket="pencipta-community-pr-${PR}-uploads"
           app_url="https://${worker}.${SUBDOMAIN}.workers.dev"
 
           # Belt and braces: these names must never collide with production.
@@ -133,7 +129,7 @@ jobs:
           set -euo pipefail
           json="$(pnpm exec wrangler d1 list --json)"
           norm='(if type == "array" then . else (.result // []) end)'
-          count="$(printf '%s' "$json" | jq "[ ${norm}[] | select(.name | test(\"^buildersnetwork-pr-[0-9]+$\")) ] | length")"
+          count="$(printf '%s' "$json" | jq "[ ${norm}[] | select(.name | test(\"^pencipta-community-pr-[0-9]+$\")) ] | length")"
           exists="$(printf '%s' "$json" | jq --arg n "$DB_NAME" "[ ${norm}[] | select(.name == \$n) ] | length")"
 
           echo "count=$count" >> "$GITHUB_OUTPUT"
@@ -318,9 +314,9 @@ jobs:
             exit 1
           fi
 
-          grep -qE "^database_name = \"buildersnetwork-pr-[0-9]+\"$" "$cfg" \
+          grep -qE "^database_name = \"pencipta-community-pr-[0-9]+\"$" "$cfg" \
             || { echo "::error::preview database_name is not an anchored per-PR name"; exit 1; }
-          grep -qE "^bucket_name = \"buildersnetwork-pr-[0-9]+-uploads\"$" "$cfg" \
+          grep -qE "^bucket_name = \"pencipta-community-pr-[0-9]+-uploads\"$" "$cfg" \
             || { echo "::error::preview bucket_name is not an anchored per-PR name"; exit 1; }
 
           if grep -q "\"$PROD_BUCKET_NAME\"" "$cfg"; then
@@ -383,7 +379,7 @@ jobs:
       # resolve the database from the name argument: it reads the
       # [[d1_databases]] entry out of the config file in play and uses THAT
       # entry's database_id. Proven in production on 2026-07-09/10, where
-      # `migrations apply buildersnetwork --remote` sent its query to the
+      # `migrations apply pencipta-community --remote` sent its query to the
       # placeholder id from wrangler.toml. Drop --config here and PR-authored
       # migrations run against the PRODUCTION database.
       - name: Apply migrations to preview D1

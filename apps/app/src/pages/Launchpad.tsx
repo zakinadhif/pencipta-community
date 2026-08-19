@@ -3,8 +3,8 @@ import {
   useGetFeed,
   useListKarya,
   useListMembers,
-} from "@myapp/api-client-react";
-import { Button } from "@myapp/ui";
+} from "@pencipta/api-client-react";
+import { Button } from "@pencipta/ui";
 import { ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";

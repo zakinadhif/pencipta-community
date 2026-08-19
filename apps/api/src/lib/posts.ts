@@ -1,5 +1,5 @@
-import type { createDb } from "@myapp/db";
-import { karya, posts, profiles, users } from "@myapp/db/schema";
+import type { createDb } from "@pencipta/db";
+import { karya, posts, profiles, users } from "@pencipta/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { type CommentRow, commentsByPostIds, toComment } from "./comments";
 

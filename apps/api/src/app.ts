@@ -1,9 +1,9 @@
-import type { AIProvider } from "@myapp/ai";
-import type { createAuth } from "@myapp/auth";
-import type { createDb } from "@myapp/db";
-import type { EmailProvider } from "@myapp/email";
-import type { FeatureFlagProvider } from "@myapp/feature-flags";
-import type { StorageProvider } from "@myapp/storage";
+import type { AIProvider } from "@pencipta/ai";
+import type { createAuth } from "@pencipta/auth";
+import type { createDb } from "@pencipta/db";
+import type { EmailProvider } from "@pencipta/email";
+import type { FeatureFlagProvider } from "@pencipta/feature-flags";
+import type { StorageProvider } from "@pencipta/storage";
 import type { LanguageModel } from "ai";
 import { type Context, Hono } from "hono";
 import { cors } from "hono/cors";

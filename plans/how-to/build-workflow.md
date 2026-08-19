@@ -54,7 +54,7 @@ Before a **strategic** issue is filed, it clears this gate. Its job is to stop t
 
 **Gate B — Approved Reference mockup.** Only for a **non-trivial** user-facing surface.
 
-- **An `Approved Reference` mockup for this surface exists in `apps/mockups/`** → file the `[Fitur]` and cite the mockup in `## Kenapa`. Its `scopeNote` and `excludes` define which visible parts actually ground the feature; the scope and schema follow that approved slice, not every future-facing control on the screen.
+- **An approved design reference for this surface exists** → file the `[Fitur]` and cite the reference in `## Kenapa`. Its `scopeNote` and `excludes` define which visible parts actually ground the feature; the scope and schema follow that approved slice, not every future-facing control on the screen.
 - **No mockup yet, or the gallery marks it `Exploration` / `In Review`** → **don't groom a `[Fitur]` from a surface that is still moving.** File a `[Desain]` exploration first (or point at the one that should be completed); the feature's contract — scope, schema — is written only *after* the design becomes an `Approved Reference`. (In a ratification the feature can sit meanwhile as an ungroomed **Backlog** stub under the `[Diskusi]` — see [the ratification gate](#the-ratification-gate-vision--requirements--roadmap-changes).)
 - **Trivial surface** (a settings toggle, a copy tweak) **or no surface at all** (pure backend/infra) → Gate B is N/A; file the `[Fitur]`.
 

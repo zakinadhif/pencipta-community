@@ -1,4 +1,4 @@
-import type { FeedItem, KaryaListItem } from "@myapp/api-client-react";
+import type { FeedItem, KaryaListItem } from "@pencipta/api-client-react";
 import { describe, expect, it } from "vitest";
 import {
   memberProfileState,

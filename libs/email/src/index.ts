@@ -29,8 +29,7 @@ export interface EmailProvider {
 }
 
 /** Default sender used when EMAIL_FROM is not configured. */
-export const DEFAULT_EMAIL_FROM =
-  "Al-Fath Berkarya <noreply@buildersnetwork.web.id>";
+export const DEFAULT_EMAIL_FROM = "Pencipta Community <onboarding@resend.dev>";
 
 /** No-op provider — logs to console. Use in local dev when email is not configured. */
 export function createNoopEmail(): EmailProvider {

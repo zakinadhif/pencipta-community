@@ -65,7 +65,7 @@ if (check) {
   }
 } else {
   const staging = await mkdtemp(
-    join(tmpdir(), "buildersnetwork-agent-config-"),
+    join(tmpdir(), "pencipta-community-agent-config-"),
   );
   try {
     await cp(sourceSkills, join(staging, "skills"), { recursive: true });

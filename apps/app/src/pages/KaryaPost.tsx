@@ -6,8 +6,8 @@ import {
   useGetKarya,
   useGetKaryaPost,
   useGetPostComments,
-} from "@myapp/api-client-react";
-import { Avatar, Button, Eyebrow, Textarea } from "@myapp/ui";
+} from "@pencipta/api-client-react";
+import { Avatar, Button, Eyebrow, Textarea } from "@pencipta/ui";
 import { MessageCircle, Send, Trash2 } from "lucide-react";
 import { useState } from "react";
 import Shell from "@/components/Shell";

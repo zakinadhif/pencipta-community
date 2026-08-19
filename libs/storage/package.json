@@ -1,5 +1,5 @@
 {
-  "name": "@myapp/storage",
+  "name": "@pencipta/storage",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "@aws-sdk/client-s3": "^3.1083.0",
     "@aws-sdk/s3-request-presigner": "^3.1083.0",
     "@google-cloud/storage": "^7.21.0",
-    "@myapp/config": "workspace:^",
+    "@pencipta/config": "workspace:^",
     "flydrive": "^2.1.0"
   },
   "devDependencies": {

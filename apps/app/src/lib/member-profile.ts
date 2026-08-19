@@ -2,7 +2,7 @@ import type {
   FeedItem,
   FeedPostItem,
   KaryaListItem,
-} from "@myapp/api-client-react";
+} from "@pencipta/api-client-react";
 
 export type MemberProfileState = "loading" | "error" | "not-found" | "ready";
 

@@ -1,4 +1,4 @@
-"""Membangun panduan memulai Al-Fath Berkarya (Bahasa Indonesia) sebagai .docx.
+"""Membangun panduan memulai Pencipta Community (Bahasa Indonesia) sebagai .docx.
 
 File .docx-nya adalah artefak build — edit script ini, bukan file Word-nya, atau
 perubahanmu hilang saat script dijalankan lagi. Edisi bahasa Inggrisnya ada di
@@ -149,7 +149,7 @@ def table(headers, rows, widths=None):
 # =============================================================================
 title = doc.add_paragraph()
 title.alignment = WD_ALIGN_PARAGRAPH.LEFT
-r = title.add_run("Al-Fath Berkarya")
+r = title.add_run("Pencipta Community")
 r.font.size = Pt(28)
 r.bold = True
 r.font.color.rgb = ACCENT
@@ -173,7 +173,7 @@ r.font.color.rgb = MUTED
 doc.add_paragraph()
 
 para(
-    "Al-Fath Berkarya adalah platform komunitas untuk mahasiswa builder di Telkom University. "
+    "Pencipta Community adalah platform komunitas untuk mahasiswa builder di Telkom University. "
     "Bentuknya monorepo pnpm: sebuah API Hono, SPA React 19, landing page Astro, dan galeri mockup "
     "statis, yang berbagi sekumpulan library (database, auth, AI, storage, config). Codebase yang "
     "sama bisa dideploy ke Cloudflare Workers maupun ke Node/Docker — yang menentukan provider AI "
@@ -360,8 +360,8 @@ para(
     "libs/api-spec/openapi.yaml adalah sumber kebenaran untuk semua endpoint JSON. Dari file itu, "
     "Orval meng-generate dua package:"
 )
-bullet("hooks TanStack Query bertipe, yang di-import oleh SPA.", bold_lead="@myapp/api-client-react — ")
-bullet("validator Zod, yang dipakai route Hono untuk mem-parse request.", bold_lead="@myapp/api-zod — ")
+bullet("hooks TanStack Query bertipe, yang di-import oleh SPA.", bold_lead="@pencipta/api-client-react — ")
+bullet("validator Zod, yang dipakai route Hono untuk mem-parse request.", bold_lead="@pencipta/api-zod — ")
 para(
     "Keduanya berada di folder generated/ yang masuk gitignore, jadi clone yang baru memang belum "
     "memilikinya. Kalau kamu menjalankan API tanpa codegen, hasilnya:"
@@ -712,7 +712,7 @@ bullet(
 bullet(
     "satu-satunya sumber design system. Galeri mockup adalah acuan utamanya — lihat langsung, jangan "
     "cuma dibaca.",
-    bold_lead="apps/mockups/src/lib/tokens.ts — ",
+    bold_lead="libs/design-tokens/src/theme.css — ",
 )
 bullet(
     "cara tim berkoordinasi: dokumen milestone memuat maksud dan keputusan, GitHub Issues memuat "

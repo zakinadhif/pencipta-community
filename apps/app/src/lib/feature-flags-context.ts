@@ -1,4 +1,4 @@
-import type { FeatureKey } from "@myapp/feature-flags";
+import type { FeatureKey } from "@pencipta/feature-flags";
 import { createContext, useContext } from "react";
 
 export interface FeatureFlagsValue {

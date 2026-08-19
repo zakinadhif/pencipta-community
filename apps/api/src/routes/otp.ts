@@ -1,4 +1,4 @@
-import { users, verifications } from "@myapp/db/schema";
+import { users, verifications } from "@pencipta/db/schema";
 import { and, eq, gt } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";

@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { type Config, loadConfig, loadStorageConfig } from "@myapp/config";
+import { type Config, loadConfig, loadStorageConfig } from "@pencipta/config";
 import { createGcsStorage } from "./gcs";
 import { createLocalStorage } from "./local";
 import type { StorageProvider } from "./provider";

@@ -1,14 +1,11 @@
 import type { Page } from "@playwright/test";
 import { authed, expect } from "./fixtures";
 
-// Regression lock for the shared shell geometry. The app and the mockups drifted apart because
-// they did not share a box model: `max-width: var(--container-shell)` (1100px)
-// meant the *content* width in the reference (no preflight, so content-box) and
-// the *outer* width in the app (border-box), so the app's 24px gutters ate into
-// the columns and the centre column rendered 572px against the mockup's 620px.
+// Regression lock for the shell geometry. A prior box-model mismatch made the
+// app's gutters consume the central column's reading measure.
 //
 // Nothing caught that — the shell has no test, and 48px is easy to miss by eye.
-// So the numbers are pinned here, measured off apps/mockups at 1440px:
+// The intended values are pinned here at 1440px:
 //
 //     nav 200  +  main 620  +  rail 232  =  1052
 //
@@ -89,7 +86,7 @@ async function measureOf(page: Page, selector: string): Promise<number> {
 }
 
 authed(
-  "the three-column shell holds the mockup's geometry",
+  "the three-column shell holds its intended geometry",
   async ({ page }) => {
     await mockHome(page);
     await page.setViewportSize({ width: 1440, height: 900 });

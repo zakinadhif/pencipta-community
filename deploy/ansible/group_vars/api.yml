@@ -1,4 +1,4 @@
-api_image: "ooflamp/buildersnetwork-api:latest"
+api_image: "ooflamp/pencipta-community-api:latest"
 # gemini_api_key and better_auth_secret are secrets — store in ansible-vault:
 #   ansible-vault encrypt_string 'AIza...' --name gemini_api_key
 # gemini_api_key: !vault |
@@ -15,7 +15,7 @@ serve_static: "false"
 # values and keep storage_endpoint undefined. For MinIO, also set its reachable
 # private URL and force path-style requests; put credentials in Ansible Vault.
 # storage_driver: "s3"
-# storage_bucket: "buildersnetwork-uploads"
+# storage_bucket: "pencipta-community-uploads"
 # storage_region: "ap-southeast-1"
 # storage_endpoint: "http://<MINIO_PRIVATE_IP>:9000"
 # storage_force_path_style: "true"

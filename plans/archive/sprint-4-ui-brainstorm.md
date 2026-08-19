@@ -17,7 +17,7 @@ then a **different direction**. Each should use the `frontend-design` skill.
 
 ## Shared context preamble (paste into every agent)
 
-> You are designing UI for **Al-Fath Berkarya**, a builder-community web app for
+> You are designing UI for **Pencipta Community**, a builder-community web app for
 > Telkom University students who make side projects ("karya") and want to find
 > collaborators. The app is in **Indonesian**. Tone: warm, humble, student-made.
 >
@@ -29,7 +29,7 @@ then a **different direction**. Each should use the `frontend-design` skill.
 >   classes: `.screen .nav .wrap .sec-head .empty-state .featured .karya-card .stage-chip .roster`.
 > - Components: `Avatar`, `STAGE_LABELS` from `@/components/ui-atoms`.
 >
-> **Data shapes (from `@myapp/api-client-react`):**
+> **Data shapes (from `@pencipta/api-client-react`):**
 > - `Karya` / `KaryaListItem`: `{ id, title, description, stages: KaryaStage[], interests: string[], roster: RosterMember[] }`
 > - `Member`: `{ id, name, handle, bio, interests: string[], skills: string[], year, major }`
 > - Hooks available today: `useGetFeatured()`, `useGetFeed()`. (Search/discovery endpoints are TBD — mock them.)

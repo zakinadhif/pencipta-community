@@ -1,4 +1,4 @@
-import type { StorageProvider } from "@myapp/storage";
+import type { StorageProvider } from "@pencipta/storage";
 
 /**
  * In-memory app storage provider for route tests. Deliberately knows nothing

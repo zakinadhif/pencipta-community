@@ -14,9 +14,7 @@
       "!libs/api-client-react/src/generated",
       "!libs/api-zod/src/generated",
       "!.wrangler",
-      "!apps/api/public",
-      "!apps/mockups/src",
-      "!apps/mockups/index.html"
+      "!apps/api/public"
     ]
   },
   "formatter": {

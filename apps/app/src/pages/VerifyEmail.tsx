@@ -1,5 +1,5 @@
-import { ApiError, sendOtp, verifyOtp } from "@myapp/api-client-react";
-import { Button, InputOTP, InputOTPGroup, InputOTPSlot } from "@myapp/ui";
+import { ApiError, sendOtp, verifyOtp } from "@pencipta/api-client-react";
+import { Button, InputOTP, InputOTPGroup, InputOTPSlot } from "@pencipta/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearch } from "wouter";
 import { EntryAlert, EntryLayout } from "@/components/EntryLayout";
@@ -64,7 +64,7 @@ export default function VerifyEmail() {
 
   return (
     <EntryLayout
-      eyebrow="Al-Fath Berkarya"
+      eyebrow="Pencipta Community"
       title="Verifikasi email kamu."
       description={
         sent ? (

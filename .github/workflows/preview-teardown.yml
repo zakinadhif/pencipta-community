@@ -79,9 +79,9 @@ jobs:
       # The R2 S3 credentials are exposed to THIS STEP ONLY (the emptying phase),
       # not job-wide. CLOUDFLARE_API_TOKEN drives the wrangler d1/r2/worker
       # deletes; the S3 keys drive `aws s3 rm`. PR_NUMBER is the sole input, and
-      # the script asserts every derived name against `^buildersnetwork-pr-<n>$`
+      # the script asserts every derived name against `^pencipta-community-pr-<n>$`
       # before any delete — so this token, though account-wide, cannot reach
-      # production `buildersnetwork` / `buildersnetwork-uploads`.
+      # production `pencipta-community` / `pencipta-community-uploads`.
       - name: Reap preview resources
         if: steps.guard.outputs.enabled == 'true'
         env:

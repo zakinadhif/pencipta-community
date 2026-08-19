@@ -7,7 +7,7 @@ import type {
 
 export interface ResendConfig {
   apiKey: string;
-  /** Default sender address, e.g. "Al-Fath Berkarya <noreply@resend.dev>" */
+  /** Default sender address, e.g. "Pencipta Community <noreply@resend.dev>" */
   defaultFrom?: string;
 }
 

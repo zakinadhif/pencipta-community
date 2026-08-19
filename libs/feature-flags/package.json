@@ -1,5 +1,5 @@
 {
-  "name": "@myapp/feature-flags",
+  "name": "@pencipta/feature-flags",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@myapp/db": "workspace:^",
+    "@pencipta/db": "workspace:^",
     "drizzle-orm": "catalog:"
   },
   "devDependencies": {

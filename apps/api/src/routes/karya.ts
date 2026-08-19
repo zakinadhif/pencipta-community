@@ -2,8 +2,12 @@ import {
   CreateCommentBody,
   CreateKaryaBody,
   CreatePostBody,
-} from "@myapp/api-zod";
-import { atomicWrite, normalizeOrientation, normalizeStages } from "@myapp/db";
+} from "@pencipta/api-zod";
+import {
+  atomicWrite,
+  normalizeOrientation,
+  normalizeStages,
+} from "@pencipta/db";
 import {
   comments,
   featured,
@@ -11,7 +15,7 @@ import {
   karyaMembers,
   karyaScreenshots,
   posts,
-} from "@myapp/db/schema";
+} from "@pencipta/db/schema";
 import { and, desc, eq } from "drizzle-orm";
 import type { Context } from "hono";
 import { Hono } from "hono";

@@ -1,5 +1,5 @@
 {
-  "name": "@myapp/ui",
+  "name": "@pencipta/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
-    "@myapp/design-tokens": "workspace:*",
+    "@pencipta/design-tokens": "workspace:*",
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-dropdown-menu": "catalog:",
     "@radix-ui/react-label": "^2.1.12",

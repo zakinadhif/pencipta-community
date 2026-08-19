@@ -72,5 +72,5 @@ keep uploads dark and return `503` from upload/serve routes.
 ## Cloudflare Workers
 
 Workers do not read the Node storage variables. `apps/api/src/worker.ts` wraps
-the native `UPLOADS` R2 binding with `@myapp/storage/r2`, avoiding S3
+the native `UPLOADS` R2 binding with `@pencipta/storage/r2`, avoiding S3
 credentials and network signing inside the Worker.

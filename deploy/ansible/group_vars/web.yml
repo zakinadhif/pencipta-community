@@ -1,2 +1,2 @@
 api_url: "http://{{ hostvars[groups['api'][0]].ansible_host }}:{{ api_port }}"
-web_image: "ooflamp/buildersnetwork-web:latest"
+web_image: "ooflamp/pencipta-community-web:latest"

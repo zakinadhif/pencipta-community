@@ -1,5 +1,5 @@
-import { useListMembers } from "@myapp/api-client-react";
-import { Avatar, cn, Eyebrow, Tag } from "@myapp/ui";
+import { useListMembers } from "@pencipta/api-client-react";
+import { Avatar, cn, Eyebrow, Tag } from "@pencipta/ui";
 import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import Shell from "@/components/Shell";

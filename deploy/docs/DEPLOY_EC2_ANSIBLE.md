@@ -19,7 +19,7 @@ configured, uploads are disabled and the upload/serve routes return `503`.
 ## Prerequisites
 
 - Two EC2 instances (`t3.micro`, Ubuntu 22.04 LTS) — free tier eligible
-- SSH key pair saved at `~/.ssh/buildersnetwork.pem`
+- SSH key pair saved at `~/.ssh/pencipta-community.pem`
 - Ansible installed: `pip install ansible`
 - Docker community collection: `ansible-galaxy collection install community.docker`
 - Docker Hub account (for pushing images)
@@ -44,10 +44,10 @@ Edit `deploy/ansible/inventory.ini` with your EC2 public IPs:
 
 ```ini
 [web]
-frontend ansible_host=<FRONTEND_IP> ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/buildersnetwork.pem
+frontend ansible_host=<FRONTEND_IP> ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/pencipta-community.pem
 
 [api]
-backend  ansible_host=<BACKEND_IP>  ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/buildersnetwork.pem
+backend  ansible_host=<BACKEND_IP>  ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/pencipta-community.pem
 
 [all:vars]
 ansible_python_interpreter=/usr/bin/python3
@@ -79,7 +79,7 @@ Then configure the non-secret storage settings in
 
 ```yaml
 storage_driver: "s3"
-storage_bucket: "buildersnetwork-uploads"
+storage_bucket: "pencipta-community-uploads"
 storage_region: "ap-southeast-1"
 storage_force_path_style: "false"
 ```
@@ -102,15 +102,15 @@ Build context is the **repo root** for both images.
 **API image:**
 
 ```powershell
-docker build -f deploy/Dockerfile.api -t ooflamp/buildersnetwork-api:latest .
-docker push ooflamp/buildersnetwork-api:latest
+docker build -f deploy/Dockerfile.api -t ooflamp/pencipta-community-api:latest .
+docker push ooflamp/pencipta-community-api:latest
 ```
 
 **Web image** (`API_URL` is injected at container runtime — no build arg needed):
 
 ```powershell
-docker build -f deploy/Dockerfile.web -t ooflamp/buildersnetwork-web:latest .
-docker push ooflamp/buildersnetwork-web:latest
+docker build -f deploy/Dockerfile.web -t ooflamp/pencipta-community-web:latest .
+docker push ooflamp/pencipta-community-web:latest
 ```
 
 Update `deploy/ansible/group_vars/api.yml` and `group_vars/web.yml` to reference your Docker Hub username if different from `ooflamp`.
@@ -120,9 +120,9 @@ Update `deploy/ansible/group_vars/api.yml` and `group_vars/web.yml` to reference
 From WSL (Windows) or your terminal:
 
 ```bash
-cd /mnt/z/buildersnetwork/deploy/ansible   # adjust path for your machine
+cd /mnt/z/pencipta-community/deploy/ansible   # adjust path for your machine
 
-ANSIBLE_ROLES_PATH=/mnt/z/buildersnetwork/deploy/ansible/roles \
+ANSIBLE_ROLES_PATH=/mnt/z/pencipta-community/deploy/ansible/roles \
 ansible-playbook -i inventory.ini playbooks/site.yml \
   --ask-vault-pass \
   -e "app_domain=<FRONTEND_IP>" \
@@ -174,8 +174,8 @@ Non-secret vars live in `group_vars/api.yml` and `group_vars/all/vars.yml`. Secr
 **API code changes:**
 
 ```powershell
-docker build -f deploy/Dockerfile.api -t ooflamp/buildersnetwork-api:latest .
-docker push ooflamp/buildersnetwork-api:latest
+docker build -f deploy/Dockerfile.api -t ooflamp/pencipta-community-api:latest .
+docker push ooflamp/pencipta-community-api:latest
 ```
 
 ```bash
@@ -186,8 +186,8 @@ ANSIBLE_ROLES_PATH=... ansible-playbook -i inventory.ini playbooks/api.yml --ask
 **Frontend changes:**
 
 ```powershell
-docker build -f deploy/Dockerfile.web -t ooflamp/buildersnetwork-web:latest .
-docker push ooflamp/buildersnetwork-web:latest
+docker build -f deploy/Dockerfile.web -t ooflamp/pencipta-community-web:latest .
+docker push ooflamp/pencipta-community-web:latest
 ```
 
 ```bash

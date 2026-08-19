@@ -1,5 +1,5 @@
 {
-  "name": "@myapp/auth",
+  "name": "@pencipta/auth",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,7 +13,7 @@
     "auth": "^1.5.5"
   },
   "dependencies": {
-    "@myapp/db": "workspace:^",
+    "@pencipta/db": "workspace:^",
     "better-auth": "^1.5.5"
   }
 }

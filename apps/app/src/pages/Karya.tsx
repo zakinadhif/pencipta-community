@@ -9,8 +9,8 @@ import {
   unfeatureKarya,
   useGetKarya,
   useGetKaryaPosts,
-} from "@myapp/api-client-react";
-import { Avatar, Button, Eyebrow, Tag } from "@myapp/ui";
+} from "@pencipta/api-client-react";
+import { Avatar, Button, Eyebrow, Tag } from "@pencipta/ui";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import Shell from "@/components/Shell";

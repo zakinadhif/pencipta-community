@@ -1,36 +1,25 @@
 @import "tailwindcss";
 @source "../../../libs/ui/src";
-@import "@myapp/design-tokens/theme.css";
+@import "@pencipta/design-tokens/theme.css";
 
-/* The design tokens live in @myapp/design-tokens and are shared with
-   apps/mockups — this app declares none of its own. The two used to hold
-   separate copies, which is how the app's type quietly drifted off the mockup's
-   scale (plans/milestones/launchpad.md, "Mockup fidelity is enforced by one
-   token source"). Add or change a token there, never here.
+/* The design tokens live in @pencipta/design-tokens; this app declares none of
+   its own. Add or change a token there, never here.
 
    TYPE. Every font-size and line-height below is a `var(--text-*)`
    / `var(--leading-*)` chosen by ROLE, never a literal picked by eye — that is
-   what let the app drift to 18 sizes and 10 line-heights against the mockup's 8
-   and 3. Two rules settle any case:
-     1. Where an element has a counterpart in the mockups, it takes that
-        counterpart's role (the mockup wins every disagreement — it is the north
-        star, not a suggestion).
-     2. Where it has none (the pre-shell auth/chat/profile screens), it takes the
-        role that describes it, which is also the nearest step.
-   If nothing in the scale fits, promote a step in @myapp/design-tokens rather
+   what keeps typography coherent. When a surface has no direct role, use the
+   nearest semantic step.
+   If nothing in the scale fits, promote a step in @pencipta/design-tokens rather
    than writing a one-off size here. The only literals left are the glyph sizes
    flagged below, each with its reason.
 
    BOX MODEL. The reset that used to sit right here — a hand-rolled
    `box-sizing`/`margin`/`padding` rule owned by this app alone — now lives in
-   @myapp/design-tokens/base.css, which apps/mockups imports too. That is the
-   point: the app and the reference no longer stand on different ground. Don't
-   reintroduce a reset here. */
+   @pencipta/design-tokens/base.css. Don't reintroduce a reset here. */
 
 /* The inherited default is the body ROLE, decided rather than inherited.
    It used to be 15px/1.6 — a size the scale doesn't have, silently inflating
-   every element that forgot to declare one; the mockups have no such fallback,
-   so anything relying on it landed a notch above its mockup counterpart. Rather
+   every element that forgot to declare one. Rather
    than delete the base (which would leave unstyled text at the browser's 16px,
    further still from the scale), it now *is* the scale's body step: forget a
    size and you land on the design system, not off it. */

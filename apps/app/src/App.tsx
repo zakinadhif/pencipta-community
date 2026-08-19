@@ -2,7 +2,7 @@ import {
   getGetMeQueryKey,
   useGetMe,
   useListKarya,
-} from "@myapp/api-client-react";
+} from "@pencipta/api-client-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { Redirect, Route, Router, Switch, useLocation } from "wouter";
 import Shell from "@/components/Shell";

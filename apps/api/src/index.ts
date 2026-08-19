@@ -1,17 +1,17 @@
 import "dotenv/config";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { createGeminiAI, createGeminiModel } from "@myapp/ai";
-import { createAuth } from "@myapp/auth";
-import { loadConfig } from "@myapp/config";
-import { createDb } from "@myapp/db";
+import { createGeminiAI, createGeminiModel } from "@pencipta/ai";
+import { createAuth } from "@pencipta/auth";
+import { loadConfig } from "@pencipta/config";
+import { createDb } from "@pencipta/db";
 import {
   createNoopEmail,
   createResendEmail,
   createRestEmail,
   DEFAULT_EMAIL_FROM,
-} from "@myapp/email";
-import { createStorageFromEnv } from "@myapp/storage";
+} from "@pencipta/email";
+import { createStorageFromEnv } from "@pencipta/storage";
 
 import { createApp } from "./app";
 import { createAppFeatureFlagProvider } from "./lib/feature-flags";

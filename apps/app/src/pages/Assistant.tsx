@@ -12,8 +12,8 @@ import {
   saveProfile,
   useGetAssistantConversation,
   useListAssistantConversations,
-} from "@myapp/api-client-react";
-import { Button, Eyebrow } from "@myapp/ui";
+} from "@pencipta/api-client-react";
+import { Button, Eyebrow } from "@pencipta/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import {

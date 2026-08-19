@@ -3,7 +3,7 @@
 # SPA and landing. Set SERVE_STATIC=false to disable Hono's static middleware.
 #
 # Build context is the repo root:
-#   docker build -f deploy/Dockerfile.api -t buildersnetwork-api .
+#   docker build -f deploy/Dockerfile.api -t pencipta-community-api .
 
 # ---- deps ----
 FROM node:24-alpine AS deps

@@ -1,4 +1,4 @@
-import { Eyebrow } from "@myapp/ui";
+import { Eyebrow } from "@pencipta/ui";
 import type { ReactNode } from "react";
 
 export function EntryLayout({

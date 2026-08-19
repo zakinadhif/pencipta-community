@@ -1,11 +1,6 @@
 /* Design tokens — the single declaration of the design scale for this repo.
  *
- * Both `apps/app` and `apps/mockups` import this file and NEITHER declares
- * tokens of its own. That is the whole point: the two used to hold separate
- * copies (a `:root` block in the app, a `T` object in the mockups), so they
- * drifted apart silently and the mockup -> app port stopped being faithful.
- * See plans/milestones/launchpad.md, "Mockup fidelity is enforced by one token
- * source, not by discipline."
+ * `apps/app` imports this file and does not declare competing token copies.
  *
  * Consumed two ways:
  *   - CSS       — `var(--color-ink)`, plus the Tailwind utilities these generate
@@ -54,7 +49,7 @@
   --color-bg-hover: oklch(96% 0 0);
 
   /* Error text. Off-palette and undesigned: it has no counterpart in the
-     mockups and arrived as a bare `var(--danger, #c0392b)` fallback in the app.
+     earlier UI work and arrived as a bare `var(--danger, #c0392b)` fallback in the app.
      Promoted here rather than left hiding in a fallback, but it still owes the
      palette a real oklch value — the hex is preserved exactly so promoting it
      changed nothing on screen. */
@@ -63,9 +58,7 @@
   /* ── Fonts ────────────────────────────────────────────────────────────────
      Families only. Loading them stays in each app's index.html: a <link> with
      preconnect fetches in parallel with the stylesheet, where a nested CSS
-     @import here would serialise behind it and block render. The mockup gallery
-     also overrides --font-display/--font-body at runtime from its font switcher
-     (see gallery/fonts.tsx) — an unlayered :root rule, so it beats these. */
+     @import here would serialise behind it and block render. */
   --font-display: "Lora", serif; /* brand / display copy */
   --font-body: "Plus Jakarta Sans", sans-serif; /* body, labels, meta */
   --font-mono: "IBM Plex Mono", monospace; /* AI voice */
@@ -122,11 +115,11 @@
 
   /* ── Layout ───────────────────────────────────────────────────────────────
      Shared measures. The shell width in particular was duplicated — a `1100`
-     literal in the mockups' Shell and a `--shell-max` in the app.
+     literal in an earlier shell and a `--shell-max` in the app.
 
      `--container-shell` measures the CONTENT the three columns divide up — not
      the shell's outer box. Saying which one it is, is the whole point: it used
-     to mean content in the mockups (no preflight, so `max-width` excluded the
+     to mean content in earlier UI work (no preflight, so `max-width` excluded the
      padding) and outer width in the app (border-box, so it included it). Same
      declaration, two meanings, and the app's centre column silently came out
      48px short.

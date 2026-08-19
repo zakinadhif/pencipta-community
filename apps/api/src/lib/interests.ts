@@ -1,5 +1,5 @@
-import { type AtomicExec, type createDb, dedupeBySlug } from "@myapp/db";
-import { interests, karyaInterests, userInterests } from "@myapp/db/schema";
+import { type AtomicExec, type createDb, dedupeBySlug } from "@pencipta/db";
+import { interests, karyaInterests, userInterests } from "@pencipta/db/schema";
 import { eq, inArray } from "drizzle-orm";
 
 type Db = ReturnType<typeof createDb>;

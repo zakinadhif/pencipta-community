@@ -1,10 +1,10 @@
-import type { createDb, KaryaStage, ScreenshotOrientation } from "@myapp/db";
+import type { createDb, KaryaStage, ScreenshotOrientation } from "@pencipta/db";
 import {
   karyaMembers,
   karyaScreenshots,
   profiles,
   users,
-} from "@myapp/db/schema";
+} from "@pencipta/db/schema";
 import { asc, eq, inArray } from "drizzle-orm";
 import { coverUrlFor } from "./cover";
 import { interestsByKaryaIds } from "./interests";

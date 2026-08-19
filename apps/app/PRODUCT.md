@@ -6,7 +6,7 @@ product
 
 ## Users
 
-Al-Fath Berkarya serves members of **Al-Fath**, a campus-wide student organization at Telkom University spanning every faculty. They build real side projects ("**karya**") — software, creative work, ventures, anything — and come to the platform to find direction, build in the open, raise the community's shared knowledge, and find people to build with. The community is bounded and trusting, which removes cold-start, spam, and scale problems.
+Pencipta Community serves members of **Al-Fath**, a campus-wide student organization at Telkom University spanning every faculty. They build real side projects ("**karya**") — software, creative work, ventures, anything — and come to the platform to find direction, build in the open, raise the community's shared knowledge, and find people to build with. The community is bounded and trusting, which removes cold-start, spam, and scale problems.
 
 Five personas, in priority order:
 

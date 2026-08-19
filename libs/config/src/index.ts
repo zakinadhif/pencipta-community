@@ -75,7 +75,7 @@ const schema = z.object({
   RESEND_API_KEY: z.string().optional(),
   /**
    * Sender address for outgoing email, e.g.
-   * `Al-Fath Berkarya <noreply@yourdomain.com>`. Its domain must be verified
+   * `Pencipta Community <noreply@yourdomain.com>`. Its domain must be verified
    * with the active email provider. Defaults to DEFAULT_EMAIL_FROM when unset.
    */
   EMAIL_FROM: z.string().optional(),

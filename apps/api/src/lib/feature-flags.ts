@@ -1,9 +1,9 @@
-import type { Db } from "@myapp/db";
+import type { Db } from "@pencipta/db";
 import {
   createEnvFeatureFlagProvider,
   type FeatureFlagProvider,
-} from "@myapp/feature-flags";
-import { createDatabaseFeatureFlagProvider } from "@myapp/feature-flags/database";
+} from "@pencipta/feature-flags";
+import { createDatabaseFeatureFlagProvider } from "@pencipta/feature-flags/database";
 
 export type FeatureFlagProviderKind = "env" | "database";
 

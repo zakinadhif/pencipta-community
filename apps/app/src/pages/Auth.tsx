@@ -1,5 +1,5 @@
-import { sendOtp } from "@myapp/api-client-react";
-import { Button, Eyebrow, Input } from "@myapp/ui";
+import { sendOtp } from "@pencipta/api-client-react";
+import { Button, Eyebrow, Input } from "@pencipta/ui";
 import { type FormEvent, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { EntryAlert, EntryLayout } from "@/components/EntryLayout";
@@ -81,7 +81,7 @@ export default function Auth({ mode }: { mode: AuthMode }) {
 
   return (
     <EntryLayout
-      eyebrow="Al-Fath Berkarya"
+      eyebrow="Pencipta Community"
       title={isSignup ? "Buat akun builder." : "Selamat datang kembali."}
       description={
         isSignup

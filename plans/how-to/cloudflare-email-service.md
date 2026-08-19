@@ -58,7 +58,7 @@ Request body:
 ```json
 {
   "to": "user@example.com",
-  "from": { "address": "noreply@yourdomain.com", "name": "Al-Fath Berkarya" },
+  "from": { "address": "noreply@yourdomain.com", "name": "Pencipta Community" },
   "subject": "Welcome",
   "html": "<h1>Welcome!</h1>",
   "text": "Welcome!",

@@ -1,5 +1,5 @@
 {
-  "name": "@myapp/api-zod",
+  "name": "@pencipta/api-zod",
   "version": "0.0.0",
   "private": true,
   "type": "module",

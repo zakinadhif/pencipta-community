@@ -2,7 +2,7 @@
 // api-client is JSON-only (OpenAPI-first); binary
 // uploads sit outside it. Uses the same relative "/api" base the generated
 // client uses — same-origin in prod, Vite-proxied in dev.
-import type { ScreenshotOrientation } from "@myapp/api-client-react";
+import type { ScreenshotOrientation } from "@pencipta/api-client-react";
 
 /** Content-types the cover endpoint accepts, mirrored client-side for a fast reject. */
 export const COVER_ACCEPT = ["image/png", "image/jpeg", "image/webp"];

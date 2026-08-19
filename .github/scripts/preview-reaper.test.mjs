@@ -52,19 +52,19 @@ function recordingCtx() {
 
 test("bucket-name guard accepts only anchored per-PR bucket names", () => {
   for (const ok of [
-    "buildersnetwork-pr-1-uploads",
-    "buildersnetwork-pr-42-uploads",
-    "buildersnetwork-pr-1000000-uploads",
+    "pencipta-community-pr-1-uploads",
+    "pencipta-community-pr-42-uploads",
+    "pencipta-community-pr-1000000-uploads",
   ]) {
     assert.equal(assertPreviewBucketName(ok), ok);
   }
   for (const bad of [
-    PROD_BUCKET_NAME, // buildersnetwork-uploads — production
-    "buildersnetwork-pr-1-uploads-evil", // trailing junk: not $-anchored
-    "xbuildersnetwork-pr-1-uploads", // leading junk: not ^-anchored
-    "buildersnetwork-pr--uploads", // no number
-    "buildersnetwork-pr-1", // db name, not a bucket
-    "buildersnetwork-pr-1-uploads\n", // newline slips past a non-anchored regex
+    PROD_BUCKET_NAME, // pencipta-community-uploads — production
+    "pencipta-community-pr-1-uploads-evil", // trailing junk: not $-anchored
+    "xpencipta-community-pr-1-uploads", // leading junk: not ^-anchored
+    "pencipta-community-pr--uploads", // no number
+    "pencipta-community-pr-1", // db name, not a bucket
+    "pencipta-community-pr-1-uploads\n", // newline slips past a non-anchored regex
     "",
     null,
     undefined,
@@ -74,17 +74,17 @@ test("bucket-name guard accepts only anchored per-PR bucket names", () => {
 });
 
 test("database/worker-name guard accepts only anchored per-PR names", () => {
-  for (const ok of ["buildersnetwork-pr-1", "buildersnetwork-pr-999"]) {
+  for (const ok of ["pencipta-community-pr-1", "pencipta-community-pr-999"]) {
     assert.equal(assertPreviewDatabaseName(ok), ok);
     assert.equal(assertPreviewWorkerName(ok), ok);
   }
   for (const bad of [
-    PROD_DATABASE_NAME, // buildersnetwork — production DB and Worker
-    ...PROD_WORKER_NAMES, // buildersnetwork, buildersnetwork-mockups
-    "buildersnetwork-pr-1-uploads", // bucket name, not a db/worker
-    "buildersnetwork-pr-1x",
-    "xbuildersnetwork-pr-1",
-    "buildersnetwork-pr-",
+    PROD_DATABASE_NAME, // pencipta-community — production DB and Worker
+    ...PROD_WORKER_NAMES, // pencipta-community
+    "pencipta-community-pr-1-uploads", // bucket name, not a db/worker
+    "pencipta-community-pr-1x",
+    "xpencipta-community-pr-1",
+    "pencipta-community-pr-",
     "",
     null,
   ]) {
@@ -124,9 +124,9 @@ test("deleteWorker on each production Worker throws and NEVER runs wrangler", ()
 test("previewNames derives all three names from a numeric PR", () => {
   assert.deepEqual(previewNames(45), {
     number: "45",
-    database: "buildersnetwork-pr-45",
-    worker: "buildersnetwork-pr-45",
-    bucket: "buildersnetwork-pr-45-uploads",
+    database: "pencipta-community-pr-45",
+    worker: "pencipta-community-pr-45",
+    bucket: "pencipta-community-pr-45-uploads",
   });
 });
 
@@ -148,7 +148,7 @@ test("reapPreview reaps DB, bucket (empty+delete), and worker for one PR", () =>
       "aws",
       "s3",
       "rm",
-      "s3://buildersnetwork-pr-7-uploads",
+      "s3://pencipta-community-pr-7-uploads",
       "--recursive",
       "--endpoint-url",
       "https://acct.r2.cloudflarestorage.com",
@@ -156,9 +156,9 @@ test("reapPreview reaps DB, bucket (empty+delete), and worker for one PR", () =>
   ]);
   const wrangler = calls.map((c) => c.join(" "));
   assert.deepEqual(wrangler, [
-    "pnpm exec wrangler d1 delete buildersnetwork-pr-7 -y",
-    "pnpm exec wrangler r2 bucket delete buildersnetwork-pr-7-uploads",
-    "pnpm exec wrangler delete buildersnetwork-pr-7 --force",
+    "pnpm exec wrangler d1 delete pencipta-community-pr-7 -y",
+    "pnpm exec wrangler r2 bucket delete pencipta-community-pr-7-uploads",
+    "pnpm exec wrangler delete pencipta-community-pr-7 --force",
   ]);
 });
 
@@ -175,7 +175,7 @@ test("an already-gone resource is treated as success", () => {
     }),
     runS3: () => ({ status: 0, stdout: "", stderr: "" }),
   };
-  assert.doesNotThrow(() => deleteDatabase("buildersnetwork-pr-3", ctx));
+  assert.doesNotThrow(() => deleteDatabase("pencipta-community-pr-3", ctx));
 });
 
 test("a NON-empty bucket delete stays loud (does not get swallowed as idempotent)", () => {
@@ -191,7 +191,7 @@ test("a NON-empty bucket delete stays loud (does not get swallowed as idempotent
     runS3: () => ({ status: 0, stdout: "", stderr: "" }),
   };
   assert.throws(
-    () => reapBucket("buildersnetwork-pr-3-uploads", ctx),
+    () => reapBucket("pencipta-community-pr-3-uploads", ctx),
     /failed/,
   );
 });
@@ -217,12 +217,12 @@ test("reapPreview collects a failure on one resource without stopping the others
   // The bucket and worker deletes ran despite the DB failure.
   assert.ok(
     calls.some((c) =>
-      c.includes("r2 bucket delete buildersnetwork-pr-9-uploads"),
+      c.includes("r2 bucket delete pencipta-community-pr-9-uploads"),
     ),
   );
   assert.ok(
     calls.some((c) =>
-      c.includes("wrangler delete buildersnetwork-pr-9 --force"),
+      c.includes("wrangler delete pencipta-community-pr-9 --force"),
     ),
   );
 });
@@ -231,10 +231,9 @@ test("reapPreview collects a failure on one resource without stopping the others
 
 test("previewNumbersFromD1 tolerates array and {result} shapes, ignores prod", () => {
   const rows = [
-    { name: "buildersnetwork" }, // prod
-    { name: "buildersnetwork-pr-1" },
-    { name: "buildersnetwork-pr-12" },
-    { name: "buildersnetwork-mockups" },
+    { name: "pencipta-community" }, // prod
+    { name: "pencipta-community-pr-1" },
+    { name: "pencipta-community-pr-12" },
   ];
   assert.deepEqual([...previewNumbersFromD1(rows)].sort(), ["1", "12"]);
   assert.deepEqual([...previewNumbersFromD1({ result: rows })].sort(), [
@@ -245,13 +244,13 @@ test("previewNumbersFromD1 tolerates array and {result} shapes, ignores prod", (
 
 test("previewNumbersFromBucketList parses the text listing, ignores prod bucket", () => {
   const text = [
-    "name:           buildersnetwork-uploads",
+    "name:           pencipta-community-uploads",
     "creation_date:  2024-01-01",
     "",
-    "name:           buildersnetwork-pr-3-uploads",
+    "name:           pencipta-community-pr-3-uploads",
     "creation_date:  2024-02-02",
     "",
-    "name:           buildersnetwork-pr-8-uploads",
+    "name:           pencipta-community-pr-8-uploads",
   ].join("\n");
   assert.deepEqual([...previewNumbersFromBucketList(text)].sort(), ["3", "8"]);
 });

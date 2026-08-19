@@ -1,12 +1,11 @@
 /**
  * The TypeScript view of the design tokens, for consumers that style through
- * React inline styles rather than classes (the mockup gallery, and a handful of
- * one-off styles in the app).
+ * React inline styles rather than classes.
  *
  * Every value here is a `var(--...)` *reference* into ./theme.css — never a
  * copy of the value. That indirection is the entire point of this package: a
  * literal in this file would be a second declaration of a token, which is the
- * exact condition that let the app and the mockups drift apart. If you need a
+ * exact condition that lets UI surfaces drift apart. If you need a
  * token, add it to theme.css and point at it from here.
  *
  * It also means the values are strings, including the ones that read like

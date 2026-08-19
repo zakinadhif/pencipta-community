@@ -11,7 +11,7 @@
  * trapped") for why the no-binding branch exists.
  */
 
-import type { SendEmailOptions, WorkersEmailBinding } from "@myapp/email";
+import type { SendEmailOptions, WorkersEmailBinding } from "@pencipta/email";
 import { Hono } from "hono";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AppEnv } from "../src/app";
@@ -21,7 +21,7 @@ import { createDbMock } from "./helpers/harness";
 
 const OPTIONS: SendEmailOptions = {
   to: "mahasiswa@student.telkomuniversity.ac.id",
-  from: "Al-Fath Berkarya <noreply@buildersnetwork.web.id>",
+  from: "Pencipta Community <onboarding@resend.dev>",
   subject: "Kode verifikasi kamu",
   text: "Kode OTP kamu: 123456",
 };
@@ -115,7 +115,7 @@ describe("POST /otp/send with email delivery disabled", () => {
     app.use("*", async (c, next) => {
       c.set("db", db as never);
       c.set("email", email);
-      c.set("emailFrom", "Al-Fath Berkarya <noreply@buildersnetwork.web.id>");
+      c.set("emailFrom", "Pencipta Community <onboarding@resend.dev>");
       await next();
     });
     app.route("/otp", otpRouter);

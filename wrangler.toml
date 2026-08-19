@@ -12,18 +12,15 @@
 # The database is a D1 binding, not a connection string — there is no
 # DATABASE_URL secret in the Worker.
 
-name = "buildersnetwork"
+name = "pencipta-community"
 main = "apps/api/src/worker.ts"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
-# Custom domain — binds the Worker to the apex of the buildersnetwork.web.id
-# zone (which must be active in this Cloudflare account). On deploy, wrangler
-# provisions the DNS record + edge certificate. The workers.dev subdomain stays
-# enabled alongside this, so `versions upload` preview URLs keep working.
-routes = [
-  { pattern = "buildersnetwork.web.id", custom_domain = true },
-]
+# The same Cloudflare account's existing workers.dev subdomain serves this
+# Worker at https://pencipta-community.<account-subdomain>.workers.dev. No
+# custom domain is configured until one is purchased.
+workers_dev = true
 
 # Workers Assets — serves the built SPA and landing from apps/api/public/.
 #
@@ -47,21 +44,21 @@ run_worker_first = ["/app/*", "!/app/assets/*"]
 binding = "AI"
 
 # D1 — the SQLite database. Create it once before deploying:
-#   wrangler d1 create buildersnetwork
+#   wrangler d1 create pencipta-community
 # then paste the returned database_id below. Apply migrations with:
-#   wrangler d1 migrations apply buildersnetwork --remote
+#   wrangler d1 migrations apply pencipta-community --remote
 [[d1_databases]]
 binding = "DB"
-database_name = "buildersnetwork"
-database_id = "1a06c788-e588-4420-b9ed-e7cab1bda2de"
+database_name = "pencipta-community"
+database_id = "3f0133c8-9e4e-4fb8-8b25-be983c8f721b"
 migrations_dir = "libs/db/migrations"
 
 # R2 bucket for uploads (karya cover images, ). Create the bucket once
-# before deploying:  wrangler r2 bucket create buildersnetwork-uploads
+# before deploying:  wrangler r2 bucket create pencipta-community-uploads
 # Absent binding → the cover upload/serve routes return 503 (feature dark).
 [[r2_buckets]]
 binding = "UPLOADS"
-bucket_name = "buildersnetwork-uploads"
+bucket_name = "pencipta-community-uploads"
 
 # Cloudflare Email Service (beta). Requires the Workers Paid plan — this account
 # is on the free tier, so this binding is currently DORMANT: transactional email
@@ -76,16 +73,10 @@ name = "EMAIL"
 [vars]
 AI_WORKERS_MODEL = "@cf/zai-org/glm-4.7-flash"
 # Production release switches are persisted in D1. Missing rows fall back to
-# the safe defaults in @myapp/feature-flags (the AI assistant defaults off).
+# the safe defaults in @pencipta/feature-flags (the AI assistant defaults off).
 FEATURE_FLAG_PROVIDER = "database"
-# Canonical production URL — drives auth redirects and email links. Points at
-# the custom domain now that the Worker is bound to it.
-APP_URL = "https://buildersnetwork.web.id"
-# Sender address for outgoing email. Its domain must be verified with the active
-# email provider (Cloudflare Email Routing, or Resend when RESEND_API_KEY is set).
-EMAIL_FROM = "Al-Fath Berkarya <noreply@buildersnetwork.web.id>"
-
-# --- Per-environment overrides ---
-
-[env.production.vars]
-# APP_URL = "https://yourapp.example.com"
+# Canonical production URL; drives auth redirects and email links.
+APP_URL = "https://pencipta-community.zndflab.workers.dev"
+# Set a verified sender (for example Resend's test sender) until a custom domain
+# is available.
+EMAIL_FROM = "Pencipta Community <onboarding@resend.dev>"

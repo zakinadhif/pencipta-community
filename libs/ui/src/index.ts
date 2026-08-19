@@ -1,9 +1,9 @@
 /**
- * @myapp/ui — the chrome that has stopped moving.
+ * @pencipta/ui — the chrome that has stopped moving.
  *
  * Both apps import from here. Nothing in this package is a fork: if `Avatar`
  * lives once, an `Avatar` that drifts is not forbidden, it is impossible. That
- * is the difference between this and @myapp/design-tokens, which shares the
+ * is the difference between this and @pencipta/design-tokens, which shares the
  * values but cannot share the way they are composed.
  *
  * What belongs here: chrome that is RATIFIED and PORTED — the design has settled

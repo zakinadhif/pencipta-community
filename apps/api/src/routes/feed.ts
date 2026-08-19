@@ -1,4 +1,4 @@
-import { featured, karya } from "@myapp/db/schema";
+import { featured, karya } from "@pencipta/db/schema";
 import { asc, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";

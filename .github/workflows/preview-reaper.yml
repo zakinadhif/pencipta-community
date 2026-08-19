@@ -69,7 +69,7 @@ jobs:
       # GH_TOKEN lets the script enumerate open PRs (gh pr list); the S3 keys are
       # scoped to this step alone. Same guard as teardown asserts every name is a
       # per-PR name before any delete, so the account-wide token cannot touch
-      # production `buildersnetwork` / `buildersnetwork-uploads`.
+      # production `pencipta-community` / `pencipta-community-uploads`.
       - name: Sweep and reap
         if: steps.guard.outputs.enabled == 'true'
         env:

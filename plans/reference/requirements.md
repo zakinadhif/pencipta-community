@@ -1,4 +1,4 @@
-# Requirements catalog — Al-Fath Berkarya
+# Requirements catalog — Pencipta Community
 
 *A stable catalog of capabilities, cited by ID (`FR-22`, `NFR-1`, `AI-3`) from milestone docs and issues. It defines **what a capability is** and carries **no schedule** — timing is owned by the [roadmap](../roadmap.md). Why the product exists: [vision](../vision.md). How the domain works: [content-model](content-model.md). Non-authoritative working knowledge — trust the code when they diverge.*
 
@@ -78,7 +78,7 @@
 
 ### 1.11 Build Support & Identity (vision features)
 - **FR-38** **AI-guided build journey** — when starting a karya, optional staged guidance through product validation, target market analysis, problem–solution fit, UI/UX prototyping, and other support, with AI at each step.
-- **FR-39** **Embeddable Al-Fath Berkarya badge** — a "Built at / Incubated by Al-Fath Berkarya" badge member/incubated projects can place in their footers.
+- **FR-39** **Embeddable Pencipta Community badge** — a "Built at / Incubated by Pencipta Community" badge member/incubated projects can place in their footers.
 
 ### 1.12 Monetization & Quota
 - **FR-40** **AI quota** — AI usage (agent, per-project AI) is metered/rationed for free members.

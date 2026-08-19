@@ -1,5 +1,5 @@
-import type { KaryaStage } from "@myapp/db";
-import type { StorageProvider } from "@myapp/storage";
+import type { KaryaStage } from "@pencipta/db";
+import type { StorageProvider } from "@pencipta/storage";
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
 import type { AppEnv } from "../src/app";

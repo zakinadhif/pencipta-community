@@ -1,11 +1,11 @@
 import {
   getGetFeatureFlagsQueryKey,
   useGetFeatureFlags,
-} from "@myapp/api-client-react";
+} from "@pencipta/api-client-react";
 import {
   defaultFeatureSnapshot,
   type FeatureSnapshot,
-} from "@myapp/feature-flags";
+} from "@pencipta/feature-flags";
 import { type ReactNode, useMemo } from "react";
 import {
   FeatureFlagsContext,

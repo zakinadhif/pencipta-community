@@ -1,5 +1,5 @@
-import type { Db } from "@myapp/db";
-import { featureFlags } from "@myapp/db/schema";
+import type { Db } from "@pencipta/db";
+import { featureFlags } from "@pencipta/db/schema";
 import { eq } from "drizzle-orm";
 import {
   defaultFeatureSnapshot,
