@@ -56,7 +56,7 @@ database_name = "buildersnetwork"
 database_id = "1a06c788-e588-4420-b9ed-e7cab1bda2de"
 migrations_dir = "libs/db/migrations"
 
-# R2 bucket for uploads (karya cover images, issue #18). Create the bucket once
+# R2 bucket for uploads (karya cover images, ). Create the bucket once
 # before deploying:  wrangler r2 bucket create buildersnetwork-uploads
 # Absent binding → the cover upload/serve routes return 503 (feature dark).
 [[r2_buckets]]

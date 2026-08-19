@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — Profil Member / Profil Saya · issue #105
- *
+ * Al-Fath Berkarya — Profil Member / Profil Saya · *
  * Visitor and signed-in views are intentionally different product surfaces.
  * Visitor view reads like a public identity and portfolio. Profil Saya is a
  * working dashboard with direct profile, taxonomy, and karya management entry

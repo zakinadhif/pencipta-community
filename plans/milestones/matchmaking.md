@@ -2,7 +2,7 @@
 
 *Part of the [Roadmap](../roadmap.md). Requirements: [requirements.md](../reference/requirements.md) · Vision: [vision.md](../vision.md). Non-authoritative working knowledge — trust the code when they diverge.*
 
-**Tasks & status:** [GitHub milestone](https://github.com/zakinadhif/buildersnetwork/milestone/1) · [board](https://github.com/users/zakinadhif/projects/8). This doc holds only the why, the decisions, and the exit — never the task list.
+**Tasks & status:** Track these in this repository's GitHub milestone and board. This doc holds only the why, the decisions, and the exit — never the task list.
 
 ## Why
 

@@ -7,7 +7,7 @@
 
    The gallery used to have no CSS reset at all: every screen was inline styles
    over whatever box model the browser happened to hand it. It now stands on the
-   same base as the app (`@myapp/design-tokens/base.css`, #91) — the geometry is
+   same base as the app (`@myapp/design-tokens/base.css`, ) — the geometry is
    decided by us rather than inherited from the reader. Adopting it did not move
    the gallery: the declared values that carried a ring or a gutter were
    corrected in the same change, and all three screens measure pixel-identical to
@@ -27,7 +27,7 @@
 h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 p { text-wrap: pretty; overflow-wrap: break-word; }
 
-/* Leading by role (#93) — headings tight, controls compact. */
+/* Leading by role — headings tight, controls compact. */
 h1, h2, h3, h4 { line-height: var(--leading-heading); }
 button, input, select, textarea { line-height: var(--leading-compact); }
 

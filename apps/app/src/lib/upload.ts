@@ -1,5 +1,5 @@
-// Hand-written multipart upload for karya covers (issue #18) and screenshots
-// (issue #19). The generated api-client is JSON-only (OpenAPI-first); binary
+// Hand-written multipart upload for karya covers and screenshots. The generated
+// api-client is JSON-only (OpenAPI-first); binary
 // uploads sit outside it. Uses the same relative "/api" base the generated
 // client uses — same-origin in prod, Vite-proxied in dev.
 import type { ScreenshotOrientation } from "@myapp/api-client-react";

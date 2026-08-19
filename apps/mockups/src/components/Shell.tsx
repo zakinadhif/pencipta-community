@@ -98,7 +98,7 @@ function MobileChrome({ active }: { active: Screen }) {
  * stylesheet, and the three-column shell led by the left nav. Children supply
  * the center column and right rail.
  *
- * The columns' frame now comes from @myapp/ui (#92) — the same one the app
+ * The columns' frame now comes from @myapp/ui — the same one the app
  * renders, so the measure cannot drift apart again. What stays here is what is
  * genuinely the gallery's: it is a document that scrolls, where the app is a
  * fixed pane that scrolls inside itself.

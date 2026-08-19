@@ -1,5 +1,5 @@
 /**
- * Issue #144 direction: `/karya/:karyaId/posts/:postId` is the canonical home
+ * direction: `/karya/:karyaId/posts/:postId` is the canonical home
  * of one update and its first-layer conversation. Karya and Scroll only tease
  * the thread; composing and moderation live here.
  */

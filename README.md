@@ -4,7 +4,7 @@
 
 # Al-Fath Berkarya
 
-[![CI](https://img.shields.io/github/actions/workflow/status/zakinadhif/buildersnetwork/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/zakinadhif/buildersnetwork/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/zakinadhif/pencipta-community/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/zakinadhif/pencipta-community/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Hono](https://img.shields.io/badge/Hono-v4-ff5f1f?style=flat-square)](https://hono.dev)
 [![React](https://img.shields.io/badge/React-19-149eca?style=flat-square)](https://react.dev)

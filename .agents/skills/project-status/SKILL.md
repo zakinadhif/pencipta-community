@@ -10,7 +10,7 @@ Report top-down: phase and bet, milestone ladder, then today's board. Intent com
 Gather milestones (including closed), project items, and open PRs, preferably in parallel:
 
 ```bash
-gh api "repos/zakinadhif/buildersnetwork/milestones?state=all&per_page=100"
+gh api "repos/zakinadhif/pencipta-community/milestones?state=all&per_page=100"
 gh project item-list 8 --owner zakinadhif --format json
 gh issue list --state open --limit 1000 --json number,title,state,blockedBy,blocking
 gh pr list --json number,title,author,isDraft,url,closingIssuesReferences

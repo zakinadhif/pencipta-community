@@ -7,7 +7,7 @@ Each doc has exactly one job. Nothing describes the same thing at the same altit
 When two sources disagree, the higher rung is right. State it once here so no individual doc has to defend its own authority.
 
 1. **Code** — ultimate truth for what the app actually does.
-2. **[GitHub issues](https://github.com/zakinadhif/buildersnetwork/issues)** — truth for what's being built *now* and what "done" means for it.
+2. **[GitHub issues](https://github.com/zakinadhif/pencipta-community/issues)** — truth for what's being built *now* and what "done" means for it.
 3. **[Milestone docs](milestones/)** — truth for why a chunk of work exists, what was decided, and its exit criterion.
 4. **[Roadmap](roadmap.md)** — truth for the order of milestones, and therefore the schedule.
 5. **[Vision](vision.md)** — truth for the product's why.

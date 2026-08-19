@@ -25,12 +25,12 @@ import type { Member } from "@/lib/members";
 import { resolveBackDestination } from "@/lib/navigation";
 
 /**
- * The persistent Launchpad app shell (issue #8): a left-sidebar rail + a content
- * slot, and an optional right rail (issue #20) a page can fill. Every logged-in
+ * The persistent Launchpad app shell: a left-sidebar rail + a content
+ * slot, and an optional right rail a page can fill. Every logged-in
  * route renders *inside* this shell; auth routes stay outside it (see
  * App.tsx).
  *
- * The rail and the column frame come from @myapp/ui (#92) — the very same ones
+ * The rail and the column frame come from @myapp/ui — the very same ones
  * the mockup gallery renders, so there is no longer an app copy of them to drift.
  * What stays here is the only part that is genuinely the app's: *which* surfaces
  * exist and what clicking one does.

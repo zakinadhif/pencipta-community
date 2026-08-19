@@ -1,5 +1,5 @@
 /** The hairline ring an avatar or cover wears. Under the shared border-box base
- *  it sits inside the box, so the box has to carry it (#91). */
+ *  it sits inside the box, so the box has to carry it. */
 export const RING = 1;
 
 /** Two letters from a name: "Zaki Nadhif" → "ZN". */
@@ -21,7 +21,7 @@ export function avatarColor(name: string): string {
 }
 
 /**
- * A member's face — the mockup's design, now the only one (#92). The app used to
+ * A member's face — the mockup's design, now the only one. The app used to
  * carry its own: a dark disc with light initials, hashed off the handle. This is
  * the pastel disc with dark initials, hashed off the name, because the mockup is
  * the north star and it wins every disagreement.

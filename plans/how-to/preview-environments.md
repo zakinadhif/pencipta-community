@@ -2,9 +2,9 @@
 
 *Non-authoritative working knowledge — trust the code when they diverge.*
 
-Ratified decisions for per-PR preview environments. Discussion: [#23](https://github.com/zakinadhif/buildersnetwork/issues/23). The prerequisite data-layer migration is [#40](https://github.com/zakinadhif/buildersnetwork/issues/40).
+Ratified decisions for per-PR preview environments. Discussion: the original implementation. The prerequisite data-layer migration is the original implementation.
 
-> **State of the world:** provisioning landed in [#44](https://github.com/zakinadhif/buildersnetwork/issues/44) — `.github/workflows/preview.yml` creates a per-PR D1 database, R2 bucket and Worker for trusted PRs, capped at 7 concurrent previews. Teardown landed in [#45](https://github.com/zakinadhif/buildersnetwork/issues/45): `preview-teardown.yml` reaps all three resources when a PR closes, and `preview-reaper.yml` sweeps stragglers on a schedule — both through the shared, guard-tested `.github/scripts/preview-reaper.mjs`.
+> **State of the world:** provisioning landed in the original implementation — `.github/workflows/preview.yml` creates a per-PR D1 database, R2 bucket and Worker for trusted PRs, capped at 7 concurrent previews. Teardown landed in the original implementation: `preview-teardown.yml` reaps all three resources when a PR closes, and `preview-reaper.yml` sweeps stragglers on a schedule — both through the shared, guard-tested `.github/scripts/preview-reaper.mjs`.
 >
 > The *previous* `preview.yml` (deleted in `15cdbb2`) is a different thing: it uploaded a Worker version bound to *production* secrets, including the prod `DATABASE_URL`. Mockup PRs still get an isolated static preview (`preview-mockups.yml` + `preview-mockups-deploy.yml`); that is unrelated and stays.
 
@@ -22,7 +22,7 @@ Corollary: **realistic production snapshots do not belong in per-PR previews.** 
 
 ### SQLite dialect (D1), not Postgres
 
-Decided in [#40](https://github.com/zakinadhif/buildersnetwork/issues/40). Through the preview lens D1 and Neon are equivalent — both can serve a seeded, PII-free database. The decision rests elsewhere: cost, staying inside Cloudflare, and dialect portability (the same `sqlite-core` schema runs on D1, Turso/libSQL, and `better-sqlite3`).
+Decided in the original implementation. Through the preview lens D1 and Neon are equivalent — both can serve a seeded, PII-free database. The decision rests elsewhere: cost, staying inside Cloudflare, and dialect portability (the same `sqlite-core` schema runs on D1, Turso/libSQL, and `better-sqlite3`).
 
 What it changes here: **D1 has no branching.** There is no copy-on-write branch from a seeded template, and no `preview-base` template to keep fresh as the schema moves. The lifecycle is create → migrate → seed → delete.
 
@@ -54,11 +54,11 @@ Preview omits bindings rather than redirecting them.
 
 | Concern | Mechanism | Why nothing to build |
 |---|---|---|
-| Email | Omit `RESEND_API_KEY` (and `[[send_email]]`) | Prod email actually runs through **Resend** (`RESEND_API_KEY`); the `[[send_email]]` binding needs Workers Paid and is dormant on the free-tier account, so omitting `RESEND_API_KEY` is the operative step. With neither set, both entrypoints fall back to `createNoopEmail()`: `apps/api/src/index.ts` always did; the Worker path was closed in [#42](https://github.com/zakinadhif/buildersnetwork/issues/42) (`apps/api/src/lib/email.ts`). |
+| Email | Omit `RESEND_API_KEY` (and `[[send_email]]`) | Prod email actually runs through **Resend** (`RESEND_API_KEY`); the `[[send_email]]` binding needs Workers Paid and is dormant on the free-tier account, so omitting `RESEND_API_KEY` is the operative step. With neither set, both entrypoints fall back to `createNoopEmail()`: `apps/api/src/index.ts` always did; the Worker path was closed in the original implementation (`apps/api/src/lib/email.ts`). |
 | Google OAuth | Omit `GOOGLE_CLIENT_ID` | `libs/auth/src/index.ts` only enables `socialProviders` when it is present. No per-PR redirect URI to register. |
 | Auth secret | `BETTER_AUTH_SECRET` generated fresh per run | Never the production value, and never a stored one: `wrangler deploy`'s bindings banner leaks a truncated prefix into the public Actions log past GitHub's exact-substring mask, so the value must be a single-deploy throwaway. Cookies don't survive a push anyway (`--reset` empties `users`, sessions cascade). |
 
-No runtime feature-flag mechanism is required. The earlier belief that one was is the single largest thing #23 got wrong: provider selection is already driven by binding presence, so *absence is the flag*.
+No runtime feature-flag mechanism is required. The earlier belief that one was is the single largest thing  got wrong: provider selection is already driven by binding presence, so *absence is the flag*.
 
 ### R2 storage is duplicated, not absent
 
@@ -78,7 +78,7 @@ keys are overwritten.
 
 Two consequences worth stating before someone implements this:
 
-- **Teardown grows a third resource, and it is the awkward one.** Deleting a D1 database is one synchronous call. Deleting an R2 bucket is two phases: [the R2 docs](https://developers.cloudflare.com/r2/buckets/delete-buckets/) state *"a bucket must be completely empty before it can be deleted."* Wrangler offers no bulk delete and no `r2 object list`, and `--force` on `r2 bucket delete` only skips the confirmation prompt. So emptying happens via a script over the S3 API (`aws s3 rm --recursive`), synchronously, at PR close. A lifecycle expiry rule set at creation is the backstop for when teardown never runs at all — not the mechanism. Shipped in [#45](https://github.com/zakinadhif/buildersnetwork/issues/45): `.github/scripts/preview-reaper.mjs` empties over the S3 API then `wrangler r2 bucket delete`s, shared by `preview-teardown.yml` and `preview-reaper.yml`.
+- **Teardown grows a third resource, and it is the awkward one.** Deleting a D1 database is one synchronous call. Deleting an R2 bucket is two phases: [the R2 docs](https://developers.cloudflare.com/r2/buckets/delete-buckets/) state *"a bucket must be completely empty before it can be deleted."* Wrangler offers no bulk delete and no `r2 object list`, and `--force` on `r2 bucket delete` only skips the confirmation prompt. So emptying happens via a script over the S3 API (`aws s3 rm --recursive`), synchronously, at PR close. A lifecycle expiry rule set at creation is the backstop for when teardown never runs at all — not the mechanism. Shipped in the original implementation: `.github/scripts/preview-reaper.mjs` empties over the S3 API then `wrangler r2 bucket delete`s, shared by `preview-teardown.yml` and `preview-reaper.yml`.
 - **The production bucket joins the production database inside the reaper's blast radius.** An R2 token cannot be scoped to buckets that do not exist yet, so the credential that manages per-PR buckets is necessarily account-wide and can purge `buildersnetwork-uploads`, which R2 does not version.
 
   This is not a new class of exposure — it is a second instance of one CI already carries and cannot shed. Per-PR *databases* are the whole design, Cloudflare's `D1:Edit` permission is account-scoped with no way to restrict it to a set of databases, and so `CLOUDFLARE_API_TOKEN` can already run `wrangler d1 delete buildersnetwork` against production. D1 Time Travel restores a point in time *within* a database; it does not resurrect a deleted one. Teardown already deletes a resource whose name is computed from a PR number, on a token that reaches production, on every PR close.
@@ -87,7 +87,7 @@ Two consequences worth stating before someone implements this:
 
 ### Seeding connects to D1 directly, over its HTTP API
 
-Decided while implementing [#44](https://github.com/zakinadhif/buildersnetwork/issues/44); reworked immediately after, before the PR merged.
+Decided while implementing the original implementation; reworked immediately after, before the PR merged.
 
 Neither shipped driver can reach a remote D1 from Node: `@libsql/client` speaks `file:` and `libsql://`, and `drizzle-orm/d1` needs a Worker binding that CI does not have. The first implementation worked around that by producing **SQL** instead of making driver calls — seed a throwaway local SQLite file, `sqlite3 … .dump --data-only` it table by table, apply with `wrangler d1 execute --file`. It worked, but the dump pipeline was a second, divergent implementation of the seeding logic: it carried a hand-maintained `INSERT_ORDER` list of every table, so adding one table to a seeder meant editing CI.
 
@@ -132,7 +132,7 @@ Worth stating plainly, because it is easy to get backwards.
 
 `apps/api/src/routes/otp.ts` is a custom route, not Better Auth. Its `/verify` sets `emailVerified: true` and **never creates a session** — it is a signup step, not a login path. Actual login is Better Auth `emailAndPassword`.
 
-So preview login needs **no email delivery at all**, which is why the noop provider suffices. What it did need was the credential itself: the seeder used to insert users with no `accounts` rows, meaning no password, meaning seeded users could not log in. Resolved in [#43](https://github.com/zakinadhif/buildersnetwork/issues/43) — `seeders/members.ts` now writes a `providerId: "credential"` account per seed user, hashed with `better-auth/crypto`'s `hashPassword` (the same function Better Auth verifies against).
+So preview login needs **no email delivery at all**, which is why the noop provider suffices. What it did need was the credential itself: the seeder used to insert users with no `accounts` rows, meaning no password, meaning seeded users could not log in. Resolved in the original implementation — `seeders/members.ts` now writes a `providerId: "credential"` account per seed user, hashed with `better-auth/crypto`'s `hashPassword` (the same function Better Auth verifies against).
 
 Sign in to a preview as any seed user — `hafiz@seed.local`, `fatimah@seed.local`, `rizal@seed.local`, `dinda@seed.local`, `arya@seed.local` — with the password `seedpassword123`. It is not a secret: preview databases hold only seed data, and the seed runner refuses to run under `NODE_ENV=production` without `--force`.
 
@@ -148,7 +148,7 @@ Almost all the work is orchestration, not application code.
 
 ## Configuring the credentials
 
-Every preview workflow follows the same secret-guard idiom as `release.yml`: it **no-ops until its inputs exist**, so the workflows can merge before any credential is set and simply do nothing until you configure them. Provisioning ([#44](https://github.com/zakinadhif/buildersnetwork/issues/44)) and teardown/reaper ([#45](https://github.com/zakinadhif/buildersnetwork/issues/45)) gate on overlapping but different sets.
+Every preview workflow follows the same secret-guard idiom as `release.yml`: it **no-ops until its inputs exist**, so the workflows can merge before any credential is set and simply do nothing until you configure them. Provisioning (the original implementation) and teardown/reaper (the original implementation) gate on overlapping but different sets.
 
 | Name | Kind | Provision (`preview.yml`) | Teardown / reaper | What it is |
 |---|---|:---:|:---:|---|
@@ -199,6 +199,6 @@ The two R2 keys are exposed **only to the reap step's `env:`** in each workflow,
 
 ## Not decided here
 
-- **Trunk-based development / continuous delivery** ([#12](https://github.com/zakinadhif/buildersnetwork/issues/12)). Per-PR previews are useful under any branching model; nothing above assumes trunk-based. The two were coupled in #23 and are hereby decoupled.
+- **Trunk-based development / continuous delivery** (the original implementation). Per-PR previews are useful under any branching model; nothing above assumes trunk-based. The two were previously coupled and are hereby decoupled.
 - **A locked staging tier** with a scrubbed production snapshot. Implied as the right home for realism testing, but not designed.
 - **Fork support**, per above.

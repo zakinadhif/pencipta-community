@@ -1,4 +1,4 @@
-// Shared helpers for karya screenshot images (issue #19). Same storage-key
+// Shared helpers for karya screenshot images. Same storage-key
 // convention as covers (extension carries the content-type) but keyed per
 // screenshot id, since a karya can have many.
 

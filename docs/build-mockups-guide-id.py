@@ -131,8 +131,8 @@ k.para(
 )
 k.code(
     """
-git clone https://github.com/zakinadhif/buildersnetwork.git
-cd buildersnetwork
+git clone https://github.com/zakinadhif/pencipta-community.git
+cd pencipta-community
 """
 )
 

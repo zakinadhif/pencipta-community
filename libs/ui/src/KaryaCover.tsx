@@ -2,11 +2,11 @@ import { RING } from "./Avatar";
 import { cn } from "./lib/cn";
 
 /**
- * A karya's cover tile — the app-icon square (#92). Renders nothing without a
+ * A karya's cover tile — the app-icon square. Renders nothing without a
  * source: never a broken box, never a placeholder.
  *
  * `size` is the art inside the ring; the box carries the ring, so a size={56}
- * cover renders 58px — which is exactly what it has always rendered (#91).
+ * cover renders 58px — which is exactly what it has always rendered.
  */
 export function KaryaCover({
   src,

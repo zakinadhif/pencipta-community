@@ -3,7 +3,7 @@ import { count, gte } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 
-// Community pulse counts for the Launchpad right rail (issue #20). Three cheap
+// Community pulse counts for the Launchpad right rail. Three cheap
 // aggregate COUNTs — no per-entity rows, no N+1 (NFR-6). "This week" is the
 // trailing 7 days: the honest "denyut" (pulse) signal. The mockup's third stat,
 // "cari kolaborator", has no backing model (stages are a fixed lifecycle

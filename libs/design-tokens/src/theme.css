@@ -129,7 +129,7 @@
      to mean content in the mockups (no preflight, so `max-width` excluded the
      padding) and outer width in the app (border-box, so it included it). Same
      declaration, two meanings, and the app's centre column silently came out
-     48px short (#91).
+     48px short.
 
      The columns used to be separated by 24px of gap and floated on the tinted
      page; they are separated by a hairline now, and each carries its own gutter
@@ -148,7 +148,7 @@
 
      The measure is declared per column and the total is derived from the parts.
      It used to be the other way round — a `1052` total here, with `200px` and
-     `232px` written as literals in libs/ui's width calcs — which is #91's own
+     `232px` written as literals in libs/ui's width calcs — which is 's own
      disease one level down: two declarations of one number, nothing forcing
      them to agree, and the centre column (`flex: 1`) silently absorbing any
      difference. Exactly how 620 rendered as 572 for months. Now the parts are

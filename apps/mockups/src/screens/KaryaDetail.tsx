@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — Detail Karya  ·  issue #103
- *
+ * Al-Fath Berkarya — Detail Karya  ·  *
  * The page every feed & featured card funnels into (`/karya/:id`). Now it lives
  * *inside* the shared shell — same left rail as the surfaces it's reached from —
  * rather than as a standalone page, so drilling into a karya keeps the product

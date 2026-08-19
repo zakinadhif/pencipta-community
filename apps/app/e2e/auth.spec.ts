@@ -64,7 +64,7 @@ authed(
       }),
     );
     await page.goto("/");
-    // Onboarding is no longer a gate (issue #8): a profile-less member lands on
+    // Onboarding is no longer a gate: a profile-less member lands on
     // the quick one-field start, never forced through the AI chat.
     await expect(page).toHaveURL(/\/mulai/);
     await expect(page).not.toHaveURL(/\/onboarding/);

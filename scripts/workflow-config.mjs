@@ -1,5 +1,5 @@
 export const WORKFLOW = Object.freeze({
-  repository: "zakinadhif/buildersnetwork",
+  repository: "zakinadhif/pencipta-community",
   owner: "zakinadhif",
   projectNumber: 8,
   projectId: "PVT_kwHOA14JB84BcRLr",

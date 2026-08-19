@@ -1,5 +1,5 @@
 /**
- * @myapp/ui — the chrome that has stopped moving (#92).
+ * @myapp/ui — the chrome that has stopped moving.
  *
  * Both apps import from here. Nothing in this package is a fork: if `Avatar`
  * lives once, an `Avatar` that drifts is not forbidden, it is impossible. That

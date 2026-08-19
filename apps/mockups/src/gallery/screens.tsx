@@ -148,16 +148,6 @@ export function ScreenSwitcher({ active, onChange }: {
             <StatusDot meta={activeMeta} />
             {activeStatus.label}
           </span>
-          {activeMeta.groundedBy && (
-            <a
-              href={`https://github.com/zakinadhif/buildersnetwork/issues/${activeMeta.groundedBy}`}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-micro text-accent underline-offset-2 hover:underline"
-            >
-              #{activeMeta.groundedBy}
-            </a>
-          )}
         </div>
         {activeMeta.productStatus === "retired" && (
           <p className="mb-1 font-body text-micro font-medium text-ink3">

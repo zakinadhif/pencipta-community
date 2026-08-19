@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — Mulai (profil lengkap) · issue #102
- *
+ * Al-Fath Berkarya — Mulai (profil lengkap) · *
  * A direct, form-based setup. It collects every field needed by the public and
  * self profile surfaces without routing through an AI or conversational ramp.
  */

@@ -4,11 +4,11 @@ import { Eyebrow } from "./Eyebrow";
 import { cn } from "./lib/cn";
 
 /**
- * The frame the three columns sit in (#92) — the measure, the gutters, and the
+ * The frame the three columns sit in — the measure, the gutters, and the
  * rules that divide them. This is the thing that actually drifted: the same
  * `max-width` meant the CONTENT the columns divide up in the gallery but the
  * shell's OUTER box in the app, so the app's gutters ate into the columns and
- * the centre column silently came out 48px short (#91). Now there is one of it.
+ * the centre column silently came out 48px short. Now there is one of it.
  *
  * Children are the columns themselves (`.bn-nav`, `.bn-main`, `.bn-rail`), which
  * each app composes: the gallery's screens carry their own rail content, the app
@@ -69,7 +69,7 @@ export interface NavItem {
 }
 
 /**
- * The left rail, identical on every surface of both apps (#92). It takes its
+ * The left rail, identical on every surface of both apps. It takes its
  * items rather than owning them, because *what* the items are is genuinely each
  * app's business — the gallery switches screens, the app routes — while how they
  * look is not.

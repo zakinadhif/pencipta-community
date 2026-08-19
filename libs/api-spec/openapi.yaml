@@ -1284,7 +1284,7 @@ components:
           items:
             $ref: "#/components/schemas/KaryaScreenshot"
           description: >-
-            Owner-uploaded screenshot gallery (issue #19), ordered by
+            Owner-uploaded screenshot gallery, ordered by
             `position` within each orientation.
       required:
         [id, title, description, stages, interests, coverUrl, screenshots]

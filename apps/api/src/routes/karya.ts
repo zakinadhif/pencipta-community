@@ -479,10 +479,10 @@ app.delete("/:id/feature", async (c) => {
   return c.json({ ok: true });
 });
 
-// ── Karya cover image (issue #18) ──────────────────────────────────────────
+// ── Karya cover image ──────────────────────────────────────────
 // Hand-written (not OpenAPI-first): these carry binary bodies, not JSON, so
 // they sit outside the codegen contract (plans/how-to/adding-an-endpoint.md).
-// The uploaded cover overrides the client's interest-derived fallback (#17).
+// The uploaded cover overrides the client's interest-derived fallback.
 
 // Upload / replace a karya's cover (owner-only). Multipart `file`; the accepted
 // content-type is encoded in the stored key's extension so the serve route can
@@ -567,7 +567,7 @@ app.get("/:id/cover", async (c) => {
   });
 });
 
-// ── Karya screenshot gallery (issue #19) ────────────────────────────────────
+// ── Karya screenshot gallery ────────────────────────────────────
 // Hand-written (not OpenAPI-first), same rationale as the cover routes. One
 // row per screenshot, ordered by `position` within each `orientation`
 // (landscape → feed carousel, portrait → detail gallery).

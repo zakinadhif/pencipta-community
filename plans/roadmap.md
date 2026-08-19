@@ -2,7 +2,7 @@
 
 *The ordered milestones that **define** P0 (the ruthless MVP), plus the first named P1 fast-follows. This file is the single source of schedule: what ships when is answered by which milestone cites a capability and where that milestone sits below. Capabilities themselves are defined, schedule-free, in the [requirements catalog](reference/requirements.md); the north star is the [vision](vision.md). Like everything in `plans/`, this is non-authoritative working knowledge — trust the code when they diverge.*
 
-**Open discussion** about vision, ideas, and this sequencing lives in the pinned [🧭 Visi & Roadmap issue (#12)](https://github.com/zakinadhif/buildersnetwork/issues/12) — technical and non-technical alike. This file stays the source of truth; the issue is where changes to it get argued out first.
+**Open discussion** about vision, ideas, and this sequencing belongs in this repository's issue tracker — technical and non-technical alike. This file holds the working roadmap; issues are where proposed changes are discussed.
 
 **How work flows** (docs ↔ issues ↔ board) is defined in [how-to/build-workflow.md](how-to/build-workflow.md). Short version: each milestone has a half-page doc here (the why + exit criteria) and a GitHub Milestone holding its task issues; live status lives on the [project board](https://github.com/users/zakinadhif/projects/8), never in these files.
 
@@ -23,7 +23,7 @@
 | Feedback loop — the community's response | [milestones/feedback-loop.md](milestones/feedback-loop.md) | closes the P0 core loop — comments on posts (see below) | FR-42, FR-21 | Planned |
 | Seed + hardening | [milestones/seed-hardening.md](milestones/seed-hardening.md) | supports the hero — seed content so the feed lands alive | NFR-1/3/4/5/7 | Later |
 
-> **Why the feedback loop is P0.** The P0 core loop is *create karya → post → **community responds** → post again*, and "responds" needs a channel. A post is a whole object only through its first layer of response; comments are that layer, so they're in P0. Likes (FR-20), threading, replies-to-replies, and notifications are richness *above* the first layer and stay P1. This is what keeps the P0/P1 line from being re-cut later as if it were arbitrary. *(Promoted out of P1 by decision — resolves what was open priority call #1.)* Comments attach to the **post**, not the karya page, per [content-model.md](reference/content-model.md) — one comment system, not two.
+> **Why the feedback loop is P0.** The P0 core loop is *create karya → post → **community responds** → post again*, and "responds" needs a channel. A post is a whole object only through its first layer of response; comments are that layer, so they're in P0. Likes (FR-20), threading, replies-to-replies, and notifications are richness *above* the first layer and stay P1. This is what keeps the P0/P1 line from being re-cut later as if it were arbitrary. *(Promoted out of P1 by decision.)* Comments attach to the **post**, not the karya page, per [content-model.md](reference/content-model.md) — one comment system, not two.
 
 ### Strict P0 data boundary
 
@@ -38,7 +38,7 @@ Comment = id, postId, authorId, body, createdAt
 
 Matchmaking is wholly P1. P0 removes the existing `matches` persistence, profile match endpoints, and `/matches` flow as scope leakage; it does not add availability, openings, recommendations, event scope, normalized matching skills, or messaging. Profile skills and interests stay because they are useful without matching. Collaboration state must never be encoded in posts or karya lifecycle stages.
 
-The active mockups are implementation references, not permission to imply deferred capabilities exist. Matchmaking, appreciation, followed-feed, or collaboration-opening cues shown by a mockup must be omitted or clearly disabled during P0. The collaboration data-model choice remains parked in Proposed discussion [#140](https://github.com/zakinadhif/buildersnetwork/issues/140).
+The active mockups are implementation references, not permission to imply deferred capabilities exist. Matchmaking, appreciation, followed-feed, or collaboration-opening cues shown by a mockup must be omitted or clearly disabled during P0. The collaboration data-model choice remains unresolved.
 
 ## P1 — fast-follow (named, not scheduled)
 
@@ -85,7 +85,7 @@ Fast-follow, owned by this roadmap. Named milestones above pull items out of thi
 Live product questions, unanswered. They live here — one place to look — rather than scattered across milestone docs. A milestone that one of these blocks may point back at its entry.
 
 - **Quota sizing & free/paid boundary** — how much AI is free; which features are premium? (FR-40/41)
-- **Microblog vs. karya feed** — one unified feed or two surfaces? The data-shape half of this (must a post always belong to a karya? `posts.karyaId` nullable) is tracked in [content-model.md](reference/content-model.md); discussion in [#15](https://github.com/zakinadhif/buildersnetwork/issues/15).
+- **Microblog vs. karya feed** — one unified feed or two surfaces? The data-shape half of this (must a post always belong to a karya? `posts.karyaId` nullable) is tracked in [content-model.md](reference/content-model.md).
 - **Interest vocabulary** — how curated vs. free-text? (FR-15)
 - **Profile draft schema** — final fields (skills granularity, "potential," portfolio links)? (FR-3/4)
 - **Access model** — invite-only, allowlist, or open community sign-up? (FR-2) *Note: the code already gates on `@student.telkomuniversity.ac.id` + OTP; confirm whether that settles this or an invite layer is still wanted.*

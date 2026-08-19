@@ -142,12 +142,12 @@ per-project AI (S3).
 
 - Preview deployments — per-PR ephemeral environments. Tier 1 was deleted, not
   promoted (see HARDENED). The Neon-branch-per-PR sketch that used to live here
-  is dead twice over: the stack is moving off Postgres to D1 (#40), which has
+  is dead twice over: the stack is moving off Postgres to D1, which has
   no branching; and copy-on-write from prod was itself the hazard, since every
   preview URL would then be a public window onto real student PII. Preview DBs
   are 100% seed data — create, migrate, seed, delete. Ratified decisions in
-  plans/how-to/preview-environments.md; discussion in #23.
-  Unblocked once #40 landed. Provisioning (create/migrate/seed/deploy) shipped
-  in #44 as .github/workflows/preview.yml; teardown + scheduled reaper + a live
-  concurrency cap shipped in #45 (preview-teardown.yml, preview-reaper.yml, and
+  plans/how-to/preview-environments.md.
+  Unblocked once  landed. Provisioning (create/migrate/seed/deploy) shipped
+  in  as .github/workflows/preview.yml; teardown + scheduled reaper + a live
+  concurrency cap shipped in  (preview-teardown.yml, preview-reaper.yml, and
   the shared .github/scripts/preview-reaper.mjs).

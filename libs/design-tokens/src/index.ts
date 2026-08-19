@@ -77,7 +77,7 @@ export const T = {
   shellRail: "var(--shell-rail)",
   /** What the shell's `max-width` should actually be: the columns plus their
    *  gutters and rules. Under the border-box base, `max-width` is the outer box
-   *  — reach for this, not `shellMax`, or the columns come out short (#91). */
+   *  — reach for this, not `shellMax`, or the columns come out short. */
   shellOuter: "var(--container-shell-outer)",
   /** The gutter on ONE column edge. Every column carries one on both sides, so
    *  its content clears the hairline between them. */

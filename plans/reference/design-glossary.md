@@ -28,7 +28,7 @@ Two consequences worth internalizing:
 - `--container-shell` (1052px), the three-column browsing shell.
 - `--container-page` (580px), the single reading column — auth, chat.
 
-**`--container-shell` vs `--container-shell-outer`** — the distinction that caused the system's most expensive bug. `--container-shell` measures the **content the columns divide up**; `--container-shell-outer` derives from it by adding the six column-edge gutters and two rules. Under the shared `border-box` base, `max-width` sets the **outer** box, so a shell wanting 1052px of content must ask for `--container-shell-outer`. The same declaration once meant content in the gallery and outer width in the app, and the app's centre column was 48px short for months (#91). `outer` is derived, never written down twice.
+**`--container-shell` vs `--container-shell-outer`** — the distinction that caused the system's most expensive bug. `--container-shell` measures the **content the columns divide up**; `--container-shell-outer` derives from it by adding the six column-edge gutters and two rules. Under the shared `border-box` base, `max-width` sets the **outer** box, so a shell wanting 1052px of content must ask for `--container-shell-outer`. The same declaration once meant content in the gallery and outer width in the app, and the app's centre column was 48px short for months. `outer` is derived, never written down twice.
 
 **Chrome** *(standard)* — the persistent UI frame around content: nav, shell, rails. As opposed to the content itself. `libs/ui` describes itself as "the chrome that has stopped moving."
 
@@ -119,7 +119,7 @@ These carry the most weight and exist nowhere outside this repo.
 
 **North star** *(repo)* — the mockups. When the gallery and the app disagree, the app conforms. "The mockup is the north star and it wins every disagreement."
 
-**Drift** *(repo)* — two implementations of one design silently diverging. The system's central antagonist, with a documented rap sheet: #26 shared the token *values*; #87 found the type had drifted anyway; #91 found the box model had too. The line to remember: **tokens pin the leaves; they cannot pin the tree.**
+**Drift** *(repo)* — two implementations of one design silently diverging. The system's central antagonist, with a documented history: shared token values did not prevent type drift, and later work found box-model drift too. The line to remember: **tokens pin the leaves; they cannot pin the tree.**
 
 **Graduation** *(repo)* — when chrome moves out of the gallery's inline-style idiom into `libs/ui` as one shared implementation. Requires **both** conditions: the design is ratified, *and* both apps render it. Something only the gallery renders has nothing to drift against; something still moving is not ready to be pinned. The bar is that neither app moves a pixel — *"if your refactor changes how something looks, that is a design change wearing a refactor's clothes."* Full rule in [parallel-ui-exploration.md](../how-to/parallel-ui-exploration.md).
 

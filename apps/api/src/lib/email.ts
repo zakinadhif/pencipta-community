@@ -1,4 +1,4 @@
-// Email provider selection for the Workers entrypoint (issue #42), mirroring
+// Email provider selection for the Workers entrypoint, mirroring
 // the chain in src/index.ts: an explicit Resend key wins, then the Cloudflare
 // Email Service binding, then nothing.
 //

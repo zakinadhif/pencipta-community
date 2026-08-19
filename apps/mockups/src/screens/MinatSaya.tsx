@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — Minat Saya  ·  issue #106
- *
+ * Al-Fath Berkarya — Minat Saya  ·  *
  * A Launchpad rail destination (exit criterion: reachable from the nav), so it
  * lives *inside* the shell — same left rail as Launchpad, now with "Minat Saya"
  * lit. Manage the interests you follow, see the karya they surface, and pick up

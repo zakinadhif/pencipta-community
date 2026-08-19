@@ -10,7 +10,7 @@ name: Preview reaper
 # no wrangler command lists all Workers, and deriving stale PR numbers from the
 # resources that DO list (d1 list --json, r2 bucket list) avoids a REST-API
 # detour. A Worker orphaned with neither its DB nor its bucket is not seen and
-# is intentionally left — see issue #45. Each resource is reaped independently,
+# is intentionally left. Each resource is reaped independently,
 # so one failure never halts the sweep.
 
 on:

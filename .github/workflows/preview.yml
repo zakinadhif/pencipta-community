@@ -2,7 +2,7 @@ name: Preview
 
 # Provisions an ephemeral per-PR preview environment: a D1 database, an R2
 # bucket, and a Worker on *.workers.dev, all named `buildersnetwork-pr-<n>`.
-# Teardown is a separate workflow (#45); until it lands, previews are cleaned up
+# Teardown is a separate workflow; until it lands, previews are cleaned up
 # by hand and the bucket lifecycle rule below keeps objects from accumulating
 # forever.
 #
@@ -38,7 +38,7 @@ env:
   # Max concurrent preview environments. Sits BELOW D1's free-tier cap of 10
   # (prod takes 1 → 9 available) with 2 slots of headroom, so provision never
   # meets a raw "too many databases" D1 error mid-run. A knob: raise if preview
-  # concurrency genuinely runs tight, lower to be safer. See issue #45.
+  # concurrency genuinely runs tight, lower to be safer.
   PREVIEW_CAP: 7
 
 jobs:
@@ -360,7 +360,7 @@ jobs:
             exit 1
           fi
 
-      # Defense in depth, not the teardown mechanism (#45 owns that): if teardown
+      # Defense in depth, not the teardown mechanism: if teardown
       # never runs, objects expire on their own and the bucket becomes deletable
       # — R2 refuses to delete a non-empty bucket.
       - name: Set bucket lifecycle expiry

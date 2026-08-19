@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { authed, expect } from "./fixtures";
 
-// Regression lock for issue #91. The app and the mockups drifted apart because
+// Regression lock for the shared shell geometry. The app and the mockups drifted apart because
 // they did not share a box model: `max-width: var(--container-shell)` (1100px)
 // meant the *content* width in the reference (no preflight, so content-box) and
 // the *outer* width in the app (border-box), so the app's 24px gutters ate into
@@ -13,7 +13,7 @@ import { authed, expect } from "./fixtures";
 //     nav 200  +  main 620  +  rail 232  =  1052
 //
 // What this locks is the MEASURE — the width the type actually sets to. That is
-// the thing #91 got wrong, and it is deliberately not the same as a column's
+// deliberately not the same as a column's
 // rendered box: the columns are divided by a hairline now and each carries a
 // gutter on both sides, so every box is its measure plus two gutters plus its
 // rule. Assert the measure, not the box, or this passes while the type reflows.

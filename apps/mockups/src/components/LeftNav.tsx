@@ -20,7 +20,7 @@ const P0_NAV_ITEMS: { label: string; icon: ReactNode }[] = [
 const AI_NAV_ITEM = { label: "Asisten AI", icon: <Sparkles size={18} strokeWidth={1.75} /> };
 
 /**
- * The gallery's left rail. The rail itself lives in @myapp/ui (#92) — the app
+ * The gallery's left rail. The rail itself lives in @myapp/ui — the app
  * renders the very same one. What stays here is the only part that is genuinely
  * the gallery's: *which* items exist and what clicking one does (switch screens,
  * where the app routes).

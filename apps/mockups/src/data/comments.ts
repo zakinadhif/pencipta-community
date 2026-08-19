@@ -1,4 +1,4 @@
-/** The production handoff shapes selected by issue #144. */
+/** The production handoff shapes selected for the current mockups. */
 export type Post = {
   id: number;
   karyaId: number;

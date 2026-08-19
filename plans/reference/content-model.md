@@ -2,7 +2,7 @@
 
 *Part of the [Roadmap](../roadmap.md). Requirements: [requirements.md](requirements.md) · Vision: [vision.md](../vision.md). Non-authoritative working knowledge — trust the code when they diverge.*
 
-**Status: ratified 2026-07-03** via `[Diskusi]` [#13](https://github.com/zakinadhif/buildersnetwork/issues/13), with the P0 entity boundary refined via `[Diskusi]` [#139](https://github.com/zakinadhif/buildersnetwork/issues/139). This is the architectural spine for how content surfaces relate; the milestone docs that touch content (Launchpad, karya pages, microblog, articles) inherit it.
+**Status:** This is the architectural spine for how content surfaces relate; the milestone docs that touch content (Launchpad, karya pages, microblog, articles) inherit it.
 
 ## The decision: A — page is the destination, feed is activity *about* it
 
@@ -43,9 +43,9 @@ Comment = id, postId, authorId, body, createdAt
 
 Keeping the entities separate preserves their different authorization, query, and lifecycle rules. P0 supports only first-layer comments: no `parentCommentId`, threading, replies-to-replies, reactions, likes, or notifications. If nesting later earns scope, `Comment` can gain a nullable self-reference without turning posts and comments into one generic content table.
 
-Collaboration state is neither a post type nor a karya lifecycle stage. P0 therefore has no availability, opening, match, recommendation, or event-scope entity. The implemented `matches` persistence and routes are scope leakage to remove, while profile skills and interests remain useful profile data. The future collaboration shape and its cardinalities remain undecided in Proposed discussion [#140](https://github.com/zakinadhif/buildersnetwork/issues/140).
+Collaboration state is neither a post type nor a karya lifecycle stage. P0 therefore has no availability, opening, match, recommendation, or event-scope entity. The implemented `matches` persistence and routes are scope leakage to remove, while profile skills and interests remain useful profile data. The future collaboration shape and its cardinalities remain undecided.
 
 ## Deliberately still open (not blocking A)
 
-- **Must a post always belong to a karya?** Today `posts.karyaId` is `NOT NULL`. Allowing **personal posts** (a builder musing, untethered) is the microblog seed (FR-35) and the one place A needs a small extension — make `karyaId` nullable, or add a separate personal-post path. Decided when microblog is groomed — live discussion in [#15](https://github.com/zakinadhif/buildersnetwork/issues/15).
+- **Must a post always belong to a karya?** Today `posts.karyaId` is `NOT NULL`. Allowing **personal posts** (a builder musing, untethered) is the microblog seed (FR-35) and the one place A needs a small extension — make `karyaId` nullable, or add a separate personal-post path. Decide it when microblog work is groomed.
 - **Article priority** (Phase 1 vs 2) and its data shape — deferred to its own milestone.

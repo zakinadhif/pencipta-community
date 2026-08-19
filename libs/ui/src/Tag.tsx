@@ -1,7 +1,7 @@
 import { Badge } from "./primitives";
 
 /**
- * A single-line UI label — an interest, a skill, a lifecycle stage (#92).
+ * A single-line UI label — an interest, a skill, a lifecycle stage.
  * Wraps shadcn's Badge with legacy props support.
  */
 export function Tag({

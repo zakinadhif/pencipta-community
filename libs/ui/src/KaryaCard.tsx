@@ -41,7 +41,7 @@ const linkCard =
   "cursor-pointer transition-opacity duration-150 hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
- * A karya as a feed row (#92): an optional proof-shot carousel, then the
+ * A karya as a feed row: an optional proof-shot carousel, then the
  * app-icon cover beside a column of activity line, title + stages, description,
  * and a footer setting the interests against the roster.
  *

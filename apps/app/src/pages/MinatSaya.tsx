@@ -5,7 +5,7 @@ import { useFeatureFlags } from "@/lib/feature-flags-context";
 import type { Member } from "@/lib/members";
 
 /**
- * "Minat Saya" (issue #8 rail item) — the Launchpad feed narrowed to the
+ * "Minat Saya" (rail item) — the Launchpad feed narrowed to the
  * member's own interests. Reuses `useGetFeed()` and filters client-side (posts
  * carry no interest in the feed payload, so this narrows to new-karya items
  * whose interests intersect the member's). No new endpoint.

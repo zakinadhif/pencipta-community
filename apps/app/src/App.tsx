@@ -88,7 +88,7 @@ function AppRoutes() {
 
   // A logged-in route that lives *inside* the persistent shell. Gates on auth
   // (→ login) and profile (→ the minimal one-field start, not the AI chat).
-  // `rail` optionally supplies the shell's right column (issue #20).
+  // `rail` optionally supplies the shell's right column.
   const withProfile = (page: (m: Member) => ReactNode) => {
     if (!loggedIn) return <Redirect to="/login" />;
     if (!me) return <Redirect to="/mulai" />;

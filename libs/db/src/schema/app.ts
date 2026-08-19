@@ -173,7 +173,7 @@ export const karya = sqliteTable(
     // Object-storage key of an owner-uploaded cover image (nullable). The
     // content-type is encoded in the key's extension so the serve route
     // (`GET /karya/:id/cover`) needs no companion column. Absent → the client
-    // falls back to an interest-derived illustration (issue #17).
+    // falls back to an interest-derived illustration.
     coverKey: text("cover_key"),
     createdBy: text("created_by").references(() => users.id, {
       onDelete: "cascade",
@@ -193,7 +193,7 @@ export const karya = sqliteTable(
   ],
 );
 
-// A karya's screenshot gallery (issue #19) — Play Store-style proof shots,
+// A karya's screenshot gallery — Play Store-style proof shots,
 // separate from the single `coverKey` icon. `orientation` picks the display
 // slot: `landscape` feeds the feed-row carousel, `portrait` the detail/Spotlight
 // gallery. `position` is owner-set ordering within one orientation (DECISION

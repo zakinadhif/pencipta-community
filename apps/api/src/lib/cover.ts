@@ -1,4 +1,4 @@
-// Shared helpers for karya cover images (issue #18). Covers are stored in
+// Shared helpers for karya cover images. Covers are stored in
 // object storage under a key whose extension encodes the content-type, so the
 // serve route can set the right `Content-Type` without a companion DB column.
 

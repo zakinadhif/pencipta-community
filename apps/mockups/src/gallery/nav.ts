@@ -48,9 +48,6 @@ export type ScreenMeta = {
   /** Retired screens remain useful design records, but are no longer live
    *  product surfaces. */
   productStatus: ProductStatus;
-  /** Issue that approved the current reference. Required by convention when
-   *  designStatus is "approved-reference". */
-  groundedBy?: number;
   /** Approved slice of a screen whose visible mock data may reach beyond P0. */
   scopeNote?: string;
   /** Capabilities visible in the mockup that are not part of its approved scope. */
@@ -79,7 +76,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Surface",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 98,
     scopeNote: "Karya directory layout and discovery interactions",
     excludes: ["appreciation", "collaboration state"],
   },
@@ -89,7 +85,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Surface",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 98,
     scopeNote: "Builder directory, search, and profile navigation",
     excludes: ["availability badges", "matchmaking", "messaging"],
   },
@@ -116,7 +111,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Alur",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 148,
     scopeNote: "Standalone email and password entry with recovery and validation states",
     excludes: ["social sign-in", "passwordless sign-in"],
   },
@@ -126,7 +120,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Alur",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 148,
     scopeNote: "Standalone account creation and email verification flow",
     excludes: ["social sign-up", "profile fields before Mulai"],
   },
@@ -136,7 +129,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Alur",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 148,
     scopeNote: "Direct profile setup with identity, campus, skills, and interests",
     excludes: ["AI conversational onboarding", "automatic profile inference"],
   },
@@ -178,7 +170,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Funnel",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 148,
     scopeNote: "Direct manual karya creation with validation, optional media, and publish states",
     excludes: ["AI-assisted authoring", "collaboration opening state"],
   },
@@ -188,7 +179,6 @@ export const SCREEN_META: ScreenMeta[] = [
     group: "Funnel",
     designStatus: "approved-reference",
     productStatus: "active",
-    groundedBy: 148,
     scopeNote: "Interactive own profile and read-only visitor profile with karya and empty states",
     excludes: ["availability", "matchmaking", "messaging"],
   },

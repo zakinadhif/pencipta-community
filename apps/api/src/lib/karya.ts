@@ -84,7 +84,7 @@ export interface KaryaListRow {
   coverKey: string | null;
 }
 
-// One screenshot row (issue #19), joined to its serve URL. Carries `karyaId`
+// One screenshot row, joined to its serve URL. Carries `karyaId`
 // so callers can batch across many karya without N+1 (mirrors `RosterRow`).
 export interface ScreenshotRow {
   id: string;

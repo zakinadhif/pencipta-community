@@ -8,7 +8,7 @@
    scale (plans/milestones/launchpad.md, "Mockup fidelity is enforced by one
    token source"). Add or change a token there, never here.
 
-   TYPE (issue #87). Every font-size and line-height below is a `var(--text-*)`
+   TYPE. Every font-size and line-height below is a `var(--text-*)`
    / `var(--leading-*)` chosen by ROLE, never a literal picked by eye — that is
    what let the app drift to 18 sizes and 10 line-heights against the mockup's 8
    and 3. Two rules settle any case:
@@ -21,13 +21,13 @@
    than writing a one-off size here. The only literals left are the glyph sizes
    flagged below, each with its reason.
 
-   BOX MODEL (issue #91). The reset that used to sit right here — a hand-rolled
+   BOX MODEL. The reset that used to sit right here — a hand-rolled
    `box-sizing`/`margin`/`padding` rule owned by this app alone — now lives in
    @myapp/design-tokens/base.css, which apps/mockups imports too. That is the
    point: the app and the reference no longer stand on different ground. Don't
    reintroduce a reset here. */
 
-/* The inherited default is the body ROLE, decided rather than inherited (#87).
+/* The inherited default is the body ROLE, decided rather than inherited.
    It used to be 15px/1.6 — a size the scale doesn't have, silently inflating
    every element that forgot to declare one; the mockups have no such fallback,
    so anything relying on it landed a notch above its mockup counterpart. Rather

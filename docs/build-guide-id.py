@@ -315,13 +315,13 @@ doc.add_heading("2. Clone repository", level=1)
 
 code(
     """
-git clone git@github.com:zakinadhif/buildersnetwork.git
-cd buildersnetwork
+git clone git@github.com:zakinadhif/pencipta-community.git
+cd pencipta-community
 """
 )
 para(
     "Pakai URL HTTPS kalau kamu belum menyiapkan SSH key: "
-    "https://github.com/zakinadhif/buildersnetwork.git",
+    "https://github.com/zakinadhif/pencipta-community.git",
     muted=True,
     size=9.5,
 )

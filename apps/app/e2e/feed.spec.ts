@@ -279,7 +279,7 @@ authed(
   async ({ page }) => {
     await mockMe(page);
 
-    // Feed/featured empty — this test is about the right rail (issue #20).
+    // Feed/featured empty — this test is about the right rail.
     for (const path of ["**/api/featured", "**/api/feed"]) {
       await page.route(path, (route) =>
         route.fulfill({

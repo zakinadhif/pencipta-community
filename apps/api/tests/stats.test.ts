@@ -4,7 +4,7 @@ import type { AppEnv } from "../src/app";
 import { statsRouter } from "../src/routes/stats";
 import { createDbMock } from "./helpers/harness";
 
-// Community-pulse counts for the Launchpad rail (issue #20). The route issues
+// Community-pulse counts for the Launchpad rail. The route issues
 // three count(*) selects in order — karya, profiles, then posts (this week) —
 // and shapes them into the wire `CommunityStats`. Mount the real router with an
 // injected db so the mapping + key names are exercised, not just typechecked.

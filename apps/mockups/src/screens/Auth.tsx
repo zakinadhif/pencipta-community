@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — entry screens · issue #101
- *
+ * Al-Fath Berkarya — entry screens · *
  * Masuk and Daftar are separate gallery screens and separate product routes.
  * Daftar naturally advances to email verification; neither form contains a mode
  * switch. Review-only response controls stay in the floating preview pane.

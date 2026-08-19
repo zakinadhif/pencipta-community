@@ -1,6 +1,5 @@
 /**
- * Al-Fath Berkarya — Bikin Karya  ·  issue #104
- *
+ * Al-Fath Berkarya — Bikin Karya  ·  *
  * The hero's primary CTA target (`/karya/new`). Now inside the
  * shared shell — same left rail as the surfaces it's launched from — so creating
  * a karya keeps the product frame. The form remains direct while the canonical
