@@ -8,16 +8,14 @@ This is the *what a user does* altitude. [content-model.md](content-model.md) sa
 
 ```mermaid
 flowchart LR
-  L[Login] --> H{{"Launchpad shell · /home"}}
-  S[Sign up] --> V[Verify email] --> M["Mulai — one-field name"] --> H
+  L[Google sign-in] --> M["Mulai — one-field name"] --> H{{"Launchpad shell · /home"}}
 ```
 
-**Onboarding is not a gate.** A newly-verified member lands on `/mulai`, the fast manual profile start, and can either enter the Launchpad shell directly or choose the recovered conversational AI path from the same screen. Every shell route redirects a profile-less member to `/mulai` — *not* to the AI chat (`App.tsx`).
+**Onboarding is not a gate.** A newly signed-in member lands on `/mulai`, the fast manual profile start, and can either enter the Launchpad shell directly or choose the recovered conversational AI path from the same screen. Every shell route redirects a profile-less member to `/mulai` — *not* to the AI chat (`App.tsx`).
 
-The two gates that *do* exist:
-
-- **Email verification.** A logged-in member without a verified email is redirected to `/verify-email` from anywhere (`App.tsx:44-47`).
-- **Auth.** Any shell or detail route redirects a logged-out visitor to `/login`.
+The gate that *does* exist is **auth**: any shell or detail route redirects a
+logged-out visitor to `/login`, where Google is the only available sign-in
+method.
 
 The optional conversational flow (`/onboarding` → `/review` → `/home`) is directly discoverable from `/mulai`. It saves an editable profile draft and returns to the P0 shell without generating or persisting match recommendations. Existing members can also use the always-available Asisten AI workspace (`/assistant`). Its user-owned conversations and messages persist on the server; the server reconstructs model context and streams typed AI SDK message parts. Profile and karya intakes finish through native draft tools, whose structured results are persisted and handed to the existing review surfaces. A member must still open and edit that draft before the existing profile-save or karya-publish flow can mutate product data.
 
@@ -29,9 +27,7 @@ Wouter, base `/app` in production (`App.tsx:195`). `/` redirects by state — lo
 
 | Route | Screen | Notes |
 |---|---|---|
-| `/login` | Login | |
-| `/signup` | Sign up | New account registration |
-| `/verify-email` | VerifyEmail | Hard gate; carries `?email=` |
+| `/login` | Login | Google sign-in |
 | `/mulai` | MinimalStart | One-field start. Redirects to `/home` if a profile already exists |
 | `/onboarding` | Onboarding | The opt-in AI chat flow |
 | `/review` | Review | Review the AI-drafted profile |

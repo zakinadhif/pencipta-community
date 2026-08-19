@@ -53,12 +53,6 @@ export {
   useFormField,
 } from "./form";
 export { Input } from "./input";
-export {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "./input-otp";
 export { Label } from "./label";
 export {
   Popover,

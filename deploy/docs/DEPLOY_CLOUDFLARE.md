@@ -35,30 +35,21 @@ subdomain is the existing `workers.dev` subdomain configured in Cloudflare.
 
 ```bash
 wrangler secret put BETTER_AUTH_SECRET  # random 32+ char string
-# Optional:
 wrangler secret put GOOGLE_CLIENT_ID
 wrangler secret put GOOGLE_CLIENT_SECRET
 wrangler secret put ALLOWED_ORIGINS     # comma-separated if needed
-wrangler secret put RESEND_API_KEY      # the live email sender (Resend) — [[send_email]] needs Workers Paid
 ```
 
 There is no `DATABASE_URL` secret — the Worker reaches the database through the
 D1 binding (`env.DB`) declared in `wrangler.toml`.
 
-### Email
+### Google OAuth
 
-This deployment sends transactional email (the OTP code) through
-[Resend](https://resend.com) — set the `RESEND_API_KEY` secret. The Worker's
-provider chain prefers Resend, then the Cloudflare Email Service `[[send_email]]`
-binding, then a no-op. The `[[send_email]]` binding in `wrangler.toml` requires
-the Workers Paid plan (a sender domain verified via Email Routing); the account
-is on the free tier, so that binding is dormant and Resend is the live sender.
-The Worker detects `RESEND_API_KEY` at startup and selects providers — no config
-change needed.
-
-The sender address comes from the `EMAIL_FROM` var in `wrangler.toml`; set a
-verified sender when you add a domain. Until then the Resend onboarding sender
-is suitable only for testing.
+Pencipta Community currently uses Google as its only sign-in provider. Create a
+Google OAuth web client with this Worker URL as an authorized JavaScript origin
+and add Better Auth's Google callback URL to its authorized redirect URIs. Store
+the client ID and secret as the Worker secrets above; do not put them in
+`wrangler.toml` or GitHub Actions variables.
 
 ## 4. Build and deploy
 

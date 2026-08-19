@@ -24,8 +24,6 @@ import MinatSaya from "@/pages/MinatSaya";
 import MinimalStart from "@/pages/MinimalStart";
 import OwnProfile from "@/pages/OwnProfile";
 import People from "@/pages/People";
-import Signup from "@/pages/Signup";
-import VerifyEmail from "@/pages/VerifyEmail";
 
 function KaryaCatalogRoute({ me }: { me: Member }) {
   const [query, setQuery] = useState("");
@@ -62,29 +60,20 @@ function AppRoutes() {
   const { enabled, isLoading: featuresLoading } = useFeatureFlags();
   const [location] = useLocation();
   const { data: me, isLoading: meLoading } = useGetMe({
-    query: {
-      queryKey: getGetMeQueryKey(),
-      enabled: !!session?.user && !!session?.user?.emailVerified,
-    },
+    query: { queryKey: getGetMeQueryKey(), enabled: !!session?.user },
   });
-  const isPublicAuthRoute = location === "/login" || location === "/signup";
+  const isPublicAuthRoute = location === "/login";
 
   if (
     (isPending && !isPublicAuthRoute) ||
     featuresLoading ||
-    (!!session?.user?.emailVerified && meLoading)
+    (!!session?.user && meLoading)
   ) {
     return <Loading />;
   }
 
   const loggedIn = !!session?.user;
-  const emailVerified = !!session?.user?.emailVerified;
   const hasProfile = me != null;
-
-  if (loggedIn && !emailVerified && location !== "/verify-email") {
-    const email = encodeURIComponent(session?.user?.email ?? "");
-    return <Redirect to={`/verify-email?email=${email}`} />;
-  }
 
   // A logged-in route that lives *inside* the persistent shell. Gates on auth
   // (→ login) and profile (→ the minimal one-field start, not the AI chat).
@@ -108,17 +97,11 @@ function AppRoutes() {
   return (
     <Switch>
       {/* ── Outside the shell: auth and entry ── */}
-      <Route path="/verify-email">
-        <VerifyEmail />
-      </Route>
       <Route path="/login">
         <Login />
       </Route>
-      <Route path="/signup">
-        <Signup />
-      </Route>
       <Route path="/welcome">
-        <Redirect to="/signup" />
+        <Redirect to="/login" />
       </Route>
       <Route path="/mulai">
         {!loggedIn ? (

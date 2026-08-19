@@ -2,12 +2,9 @@
 // the chain in src/index.ts: an explicit Resend key wins, then the Cloudflare
 // Email Service binding, then nothing.
 //
-// The final fallback is what lets a Worker run with delivery disabled: preview
-// environments omit both RESEND_API_KEY and the [[send_email]] binding, so the
-// binding's absence *is* the flag — no runtime feature-flag mechanism required.
-// Without it, createWorkersEmail(undefined) builds a provider that throws on the
-// first send() rather than at boot, so the Worker looks healthy and then
-// POST /otp/send answers 500. See plans/how-to/preview-environments.md.
+// The final fallback keeps the Worker healthy while transactional email is not
+// configured. No active route sends email; this provider is retained for future
+// product notifications.
 //
 // Lives here rather than in worker.ts because tsconfig excludes that file from
 // the type-check program (it needs Cloudflare globals), which also puts it out

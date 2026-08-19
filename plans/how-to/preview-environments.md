@@ -52,8 +52,8 @@ Preview omits bindings rather than redirecting them.
 
 | Concern | Mechanism | Why nothing to build |
 |---|---|---|
-| Email | Omit `RESEND_API_KEY` (and `[[send_email]]`) | Prod email actually runs through **Resend** (`RESEND_API_KEY`); the `[[send_email]]` binding needs Workers Paid and is dormant on the free-tier account, so omitting `RESEND_API_KEY` is the operative step. With neither set, both entrypoints fall back to `createNoopEmail()`: `apps/api/src/index.ts` always did; the Worker path was closed in the original implementation (`apps/api/src/lib/email.ts`). |
-| Google OAuth | Omit `GOOGLE_CLIENT_ID` | `libs/auth/src/index.ts` only enables `socialProviders` when it is present. No per-PR redirect URI to register. |
+| Transactional email | Omit `RESEND_API_KEY` (and `[[send_email]]`) | No active route sends email. With neither binding, both entrypoints fall back to `createNoopEmail()`; the provider is retained for future notifications. |
+| Google OAuth | Omit `GOOGLE_CLIENT_ID` | `libs/auth/src/index.ts` only enables the sole sign-in provider when it is present, so preview authentication is intentionally unavailable until preview OAuth is designed. |
 | Auth secret | `BETTER_AUTH_SECRET` generated fresh per run | Never the production value, and never a stored one: `wrangler deploy`'s bindings banner leaks a truncated prefix into the public Actions log past GitHub's exact-substring mask, so the value must be a single-deploy throwaway. Cookies don't survive a push anyway (`--reset` empties `users`, sessions cascade). |
 
 No runtime feature-flag mechanism is required. The earlier belief that one was is the single largest thing  got wrong: provider selection is already driven by binding presence, so *absence is the flag*.
@@ -68,11 +68,8 @@ So each preview gets its **own R2 bucket**, `pencipta-community-pr-<n>-uploads`,
 
 A single shared bucket namespaced by key prefix was considered and rejected. It would work, and it would let the teardown credential be scoped to one bucket. But it collides by default: `coverKeyFor` (`apps/api/src/lib/cover.ts`) returns `karya/${karyaId}/cover.${ext}` and the seeders plant fixed ids (`seed_k1`…`seed_k3`) into *every* preview database, so two reviewers uploading a cover for the same seeded karya write byte-identical keys — and `karya.ts` deletes the previous object when the extension differs. Avoiding that needs a prefix wrapper at the storage boundary plus a var threaded into `worker.ts`, i.e. application code that exists solely to serve previews. Per-PR buckets buy the same isolation with none of it.
 
-The seeder writes the mockup catalog's deterministic covers and screenshots to
-each preview bucket, then records their keys in the seeded rows. This makes a
-fresh preview visually match the mockups. Reviewer uploads still exercise the
-same storage path and survive later reset-and-seed runs; only the fixed seed
-keys are overwritten.
+The seeder does not upload files. Each preview bucket starts empty; reviewer
+uploads exercise the same storage path and survive later reset-and-seed runs.
 
 Two consequences worth stating before someone implements this:
 
@@ -108,7 +105,7 @@ Every pull request **from a branch in this repo** gets a full ephemeral environm
 
 **The concurrency cap is counted live, not tracked.** `preview.yml` counts the D1 databases that actually exist and stops at **7** (a knob in the workflow) — the free tier allows 10, prod takes one, and the margin keeps provisioning clear of D1's hard limit. A PR that *already has* a preview is never blocked by the cap; a PR that hits it gets a sticky comment telling it to close another preview, then push or re-run.
 
-**Preview deploys from `wrangler.preview.toml`, rendered in CI from `wrangler.preview.template.toml`** — a separate file rather than an `[env.preview]` block, for the inheritable-`routes` reason above. Bindings are non-inheritable, so *omitting* `RESEND_API_KEY`, `GOOGLE_CLIENT_ID` and `[[send_email]]` is what disables email and Google sign-in in previews: absence is the flag.
+**Preview deploys from `wrangler.preview.toml`, rendered in CI from `wrangler.preview.template.toml`** — a separate file rather than an `[env.preview]` block, for the inheritable-`routes` reason above. Bindings are non-inheritable, so *omitting* `RESEND_API_KEY`, `GOOGLE_CLIENT_ID` and `[[send_email]]` disables transactional email and Google sign-in in previews: absence is the flag.
 
 Product feature flags have a separate, explicit lifecycle. The git-tracked
 `wrangler.preview.template.toml` contains literal, reviewable, non-secret
@@ -124,17 +121,13 @@ configuration: it reads the server-evaluated snapshot from `/api/features`.
 
 The auth-signing secret is **generated fresh per run, not stored**.
 
-## How preview login works
+## Preview authentication
 
-Worth stating plainly, because it is easy to get backwards.
-
-`apps/api/src/routes/otp.ts` is a custom route, not Better Auth. Its `/verify` sets `emailVerified: true` and **never creates a session** — it is a signup step, not a login path. Actual login is Better Auth `emailAndPassword`.
-
-So preview login needs **no email delivery at all**, which is why the noop provider suffices. What it did need was the credential itself: the seeder used to insert users with no `accounts` rows, meaning no password, meaning seeded users could not log in. Resolved in the original implementation — `seeders/members.ts` now writes a `providerId: "credential"` account per seed user, hashed with `better-auth/crypto`'s `hashPassword` (the same function Better Auth verifies against).
-
-Sign in to a preview as any seed user — `hafiz@seed.local`, `fatimah@seed.local`, `rizal@seed.local`, `dinda@seed.local`, `arya@seed.local` — with the password `seedpassword123`. It is not a secret: preview databases hold only seed data, and the seed runner refuses to run under `NODE_ENV=production` without `--force`.
-
-Exercising the OTP *signup* flow inside a preview would require reading the code back out of the `verifications` table. Deferred.
+Production uses Google-only sign-in. Preview deployments intentionally omit the
+Google credentials, so sign-in is unavailable there; the seeded people exist
+only to make member and karya surfaces reviewable. Enabling Google in previews
+requires a deliberate OAuth design with authorized callback URLs for each
+ephemeral Worker hostname.
 
 ## What the app already gets right
 

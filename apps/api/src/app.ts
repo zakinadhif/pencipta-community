@@ -15,7 +15,6 @@ import { featuredRouter, feedRouter } from "./routes/feed";
 import interestsRouter from "./routes/interests";
 import karyaRouter from "./routes/karya";
 import membersRouter from "./routes/members";
-import otpRouter from "./routes/otp";
 import profileRouter from "./routes/profile";
 import { statsRouter } from "./routes/stats";
 
@@ -99,51 +98,22 @@ export function createApp(services: AppServices) {
     await next();
   });
 
-  // Block sign-up for non-student emails before Better Auth processes the request.
-  app.use("/api/auth/sign-up/email", async (c, next) => {
-    if (c.req.method === "POST") {
-      const body = (await c.req.raw
-        .clone()
-        .json()
-        .catch(() => ({}))) as { email?: string };
-      if (
-        !String(body.email ?? "").endsWith("@student.telkomuniversity.ac.id")
-      ) {
-        return c.json(
-          {
-            message:
-              "Hanya email @student.telkomuniversity.ac.id yang diizinkan.",
-          },
-          400,
-        );
-      }
-    }
-    return next();
-  });
-
-  // Gate all non-auth API routes for users who haven't verified their email yet.
+  // Better Auth owns the Google-only sign-in flow. Its endpoints and the
+  // public health/feature endpoints pass through this application middleware.
   app.use("/api/*", async (c, next) => {
     const path = c.req.path;
     if (
       path === "/api/healthz" ||
       path === "/api/features" ||
-      path.startsWith("/api/auth/") ||
-      path.startsWith("/api/otp/")
+      path.startsWith("/api/auth/")
     ) {
       return next();
-    }
-    const session = await c
-      .get("auth")
-      .api.getSession({ headers: c.req.raw.headers });
-    if (session?.user && !session.user.emailVerified) {
-      return c.json({ error: "email_not_verified" }, 403);
     }
     return next();
   });
 
   app.all("/api/auth/*", async (c) => auth.handler(c.req.raw));
   app.route("/api/features", featuresRouter);
-  app.route("/api/otp", otpRouter);
   app.use("/api/ai/*", requireFeature("aiAssistant"));
   app.route("/api/ai", aiRouter);
   app.use("/api/assistant/*", requireFeature("aiAssistant"));

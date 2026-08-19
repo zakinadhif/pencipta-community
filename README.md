@@ -121,7 +121,7 @@ pencipta-community/
 │   │   ├── src/app.ts        # Pure Hono app factory (runtime-agnostic)
 │   │   ├── src/index.ts      # Node.js / Docker entry (Gemini AI)
 │   │   ├── src/worker.ts     # Cloudflare Workers entry (Workers AI)
-│   │   └── src/routes/       # ai · karya · feed · members · interests · profile · otp · stats
+│   │   └── src/routes/       # ai · karya · feed · members · interests · profile · stats
 │   ├── app/               # React SPA (served at /app/*)
 │   ├── landing/           # Astro landing (served at /)
 ├── libs/
@@ -209,13 +209,7 @@ The ones you'll actually use. `package.json` is the full list — including the 
 
 ### Seed accounts
 
-`pnpm db:seed` creates five members with Better Auth `emailAndPassword` credentials, so you can sign in immediately in local dev or a preview environment:
-
-| Email | Password |
-|---|---|
-| `hafiz@seed.local`, `fatimah@seed.local`, `rizal@seed.local`, `dinda@seed.local`, `arya@seed.local` | `seedpassword123` |
-
-The password is not a secret — seed data is for local dev and previews only, and the seed runner refuses to run under `NODE_ENV=production` without `--force`. Re-running the seeder is idempotent.
+`pnpm db:seed` creates example members and projects for local development and previews. Re-running the seeder is idempotent.
 
 ---
 

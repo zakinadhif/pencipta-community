@@ -58,9 +58,7 @@ export {
 } from "./karya";
 export type { SeedContext, SeedDb, Seeder } from "./seed";
 export {
-  buildSeedCredentialAccounts,
   runSeedCli,
-  SEED_PASSWORD,
   SEED_USERS,
   seeders,
 } from "./seed";

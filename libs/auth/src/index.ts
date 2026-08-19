@@ -36,7 +36,7 @@ function createAuth(config?: AuthConfig) {
       usePlural: true,
     }),
     emailAndPassword: {
-      enabled: true,
+      enabled: false,
     },
     socialProviders: config?.GOOGLE_CLIENT_ID
       ? {
